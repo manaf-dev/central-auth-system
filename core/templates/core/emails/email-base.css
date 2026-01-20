@@ -1,0 +1,561 @@
+
+body, table, td, a {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+}
+
+table, td {
+    mso-table-lspace: 0pt;
+    mso-table-rspace: 0pt;
+}
+
+img {
+    -ms-interpolation-mode: bicubic;
+    border: 0;
+    height: auto;
+    line-height: 100%;
+    outline: none;
+    text-decoration: none;
+}
+
+/* ============================================
+   COLOR PALETTE - Professional Blue & White
+   ============================================ */
+:root {
+    --color-primary: #0052CC;
+    --color-primary-dark: #003D99;
+    --color-primary-light: #4C9AFF;
+    
+    --color-text-primary: #172B4D;
+    --color-text-secondary: #5E6C84;
+    --color-text-muted: #8993A4;
+    
+    --color-bg-white: #FFFFFF;
+    --color-bg-light: #F4F5F7;
+    --color-bg-header: #0052CC;
+    
+    --color-border: #DFE1E6;
+    --color-border-light: #EBECF0;
+    
+    --color-link: #0052CC;
+    --color-link-hover: #003D99;
+    
+    --color-success: #00875A;
+    --color-error: #DE350B;
+    --color-warning: #FF8B00;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    color: #172B4D;
+    background-color: #F4F5F7;
+}
+
+h1, h2, h3, h4 {
+    margin: 0 0 16px 0;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #172B4D;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 20px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+h4 {
+    font-size: 16px;
+}
+
+p {
+    margin: 0 0 16px 0;
+    line-height: 1.6;
+    color: #172B4D;
+}
+
+.text-muted {
+    color: #5E6C84;
+}
+
+.text-small {
+    font-size: 13px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ============================================
+   LAYOUT STRUCTURE
+   ============================================ */
+.email-wrapper {
+    width: 100%;
+    background-color: #F4F5F7;
+    padding: 32px 0;
+}
+
+.email-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+}
+
+.email-header {
+    background-color: #0052CC;
+    padding: 24px 40px;
+    text-align: center;
+}
+
+.email-header-logo {
+    margin: 0;
+}
+
+.email-header-title {
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0;
+    letter-spacing: 0.3px;
+}
+
+.email-body {
+    padding: 40px;
+}
+
+.email-footer {
+    background-color: #F4F5F7;
+    padding: 24px 40px;
+    text-align: center;
+    border-top: 1px solid #DFE1E6;
+}
+
+.email-footer p {
+    margin: 0 0 8px 0;
+    font-size: 12px;
+    color: #8993A4;
+    line-height: 1.5;
+}
+
+.email-footer a {
+    color: #5E6C84;
+    text-decoration: none;
+}
+
+.email-footer a:hover {
+    color: #0052CC;
+    text-decoration: underline;
+}
+
+/* ============================================
+   CONTENT SECTIONS
+   ============================================ */
+.content-section {
+    margin-bottom: 24px;
+}
+
+.greeting {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 16px;
+    color: #172B4D;
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.button-container {
+    margin: 24px 0;
+    text-align: center;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 32px;
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 3px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.button-primary {
+    background-color: #0052CC;
+    color: #FFFFFF;
+}
+
+.button-secondary {
+    background-color: #FFFFFF;
+    color: #0052CC;
+    border: 1px solid #0052CC;
+}
+
+.button-large {
+    padding: 14px 40px;
+    font-size: 16px;
+}
+
+.button-full-width {
+    display: block;
+    width: 100%;
+}
+
+/* ============================================
+   OTP / CODE DISPLAY
+   ============================================ */
+.otp-container {
+    text-align: center;
+    margin: 24px 0;
+    padding: 24px;
+    background-color: #F4F5F7;
+    border-radius: 3px;
+}
+
+.otp-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #5E6C84;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.otp-code {
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 8px;
+    color: #172B4D;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.otp-expiry {
+    font-size: 13px;
+    color: #5E6C84;
+    margin-top: 12px;
+}
+
+/* ============================================
+   NOTICE BOXES
+   ============================================ */
+.notice {
+    padding: 16px;
+    margin: 24px 0;
+    background-color: #F4F5F7;
+    border-radius: 3px;
+}
+
+.notice-info {
+    background-color: #DEEBFF;
+    color: #0747A6;
+}
+
+.notice-success {
+    background-color: #E3FCEF;
+    color: #006644;
+}
+
+.notice-warning {
+    background-color: #FFFAE6;
+    color: #974F0C;
+}
+
+.notice-error {
+    background-color: #FFEBE6;
+    color: #BF2600;
+}
+
+.notice p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.card {
+    background-color: #FAFBFC;
+    border: 1px solid #DFE1E6;
+    border-radius: 3px;
+    padding: 20px;
+    margin: 24px 0;
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: #172B4D;
+}
+
+/* ============================================
+   CREDENTIALS DISPLAY
+   ============================================ */
+.credentials-container {
+    background-color: #F4F5F7;
+    padding: 20px;
+    border-radius: 3px;
+    margin: 24px 0;
+    border: 1px solid #DFE1E6;
+}
+
+.credentials-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #5E6C84;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.credentials-value {
+    font-size: 15px;
+    font-weight: 500;
+    color: #172B4D;
+    font-family: 'Courier New', Courier, monospace;
+    word-break: break-all;
+}
+
+.credentials-note {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #5E6C84;
+}
+
+/* ============================================
+   INFO TABLE
+   ============================================ */
+.info-table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+}
+
+.info-table tr {
+    border-bottom: 1px solid #EBECF0;
+}
+
+.info-table tr:last-child {
+    border-bottom: none;
+}
+
+.info-table td {
+    padding: 12px 0;
+    font-size: 14px;
+}
+
+.info-label {
+    font-weight: 500;
+    color: #5E6C84;
+    width: 35%;
+}
+
+.info-value {
+    color: #172B4D;
+}
+
+/* ============================================
+   LINKS
+   ============================================ */
+a {
+    color: #0052CC;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #003D99;
+    text-decoration: underline;
+}
+
+.link-muted {
+    color: #5E6C84;
+}
+
+.link-url {
+    word-break: break-all;
+    font-size: 13px;
+    color: #5E6C84;
+}
+
+/* ============================================
+   LISTS
+   ============================================ */
+.list-unstyled {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0;
+}
+
+.list-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #EBECF0;
+    font-size: 14px;
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+ul {
+    padding-left: 20px;
+    margin: 16px 0;
+}
+
+li {
+    margin-bottom: 8px;
+    color: #172B4D;
+    font-size: 14px;
+}
+
+/* ============================================
+   DIVIDERS
+   ============================================ */
+.divider {
+    height: 1px;
+    background-color: #DFE1E6;
+    margin: 24px 0;
+    border: none;
+}
+
+.spacer {
+    height: 20px;
+}
+
+.spacer-large {
+    height: 32px;
+}
+
+.spacer-small {
+    height: 12px;
+}
+
+/* ============================================
+   CODE BLOCKS
+   ============================================ */
+.code-block {
+    background-color: #F4F5F7;
+    padding: 16px;
+    border-radius: 3px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    color: #172B4D;
+    margin: 16px 0;
+    border: 1px solid #DFE1E6;
+}
+
+.inline-code {
+    background-color: #F4F5F7;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 13px;
+    color: #172B4D;
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.badge-primary {
+    background-color: #DEEBFF;
+    color: #0747A6;
+}
+
+.badge-success {
+    background-color: #E3FCEF;
+    color: #006644;
+}
+
+.badge-warning {
+    background-color: #FFFAE6;
+    color: #974F0C;
+}
+
+.badge-error {
+    background-color: #FFEBE6;
+    color: #BF2600;
+}
+
+/* ============================================
+   HELP SECTION
+   ============================================ */
+.help-section {
+    text-align: center;
+    margin: 24px 0;
+    padding: 20px;
+    background-color: #F4F5F7;
+    border-radius: 3px;
+}
+
+.help-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #172B4D;
+    margin-bottom: 8px;
+}
+
+.help-text {
+    font-size: 14px;
+    color: #5E6C84;
+    margin-bottom: 16px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media only screen and (max-width: 600px) {
+    .email-header,
+    .email-body,
+    .email-footer {
+        padding: 20px;
+    }
+    
+    .button {
+        display: block;
+        width: 100%;
+        margin-bottom: 12px;
+    }
+    
+    .otp-code {
+        font-size: 28px;
+        letter-spacing: 6px;
+    }
+    
+    .info-label {
+        width: 40%;
+    }
+}
+
+/* ============================================
+   UTILITIES
+   ============================================ */
+.margin-top-0 { margin-top: 0 !important; }
+.margin-top-16 { margin-top: 16px !important; }
+.margin-top-24 { margin-top: 24px !important; }
+
+.margin-bottom-0 { margin-bottom: 0 !important; }
+.margin-bottom-16 { margin-bottom: 16px !important; }
+.margin-bottom-24 { margin-bottom: 24px !important; }

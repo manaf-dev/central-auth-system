@@ -1,0 +1,27 @@
+{% extends "core/emails/base.html" %}
+
+{% block title %}API Documentation Access Key{% endblock %}
+
+{% block preheader %}Your documentation access key is ready{% endblock %}
+
+{% block header_title %}Central Authentication System{% endblock %}
+
+{% block content %}
+<p style="margin-bottom: 20px; line-height: 1.6; color: #172B4D; font-size: 15px;">
+    You have requested a new access key to view the CAS API documentation. Use the code below to access the documentation portal.
+</p>
+
+<!-- Access Key Display -->
+<div class="otp-container" style="text-align: center; margin: 28px 0; padding: 24px; background-color: #F4F5F7; border-radius: 3px;">
+    <div class="otp-label" style="font-size: 13px; font-weight: 500; color: #5E6C84; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px;">
+        Documentation Access Key
+    </div>
+    <div class="otp-code" style="font-size: 32px; font-weight: 600; letter-spacing: 8px; color: #172B4D; font-family: 'Courier New', Courier, monospace;">
+        {{ access_key }}
+    </div>
+    <div class="otp-expiry" style="font-size: 13px; color: #5E6C84; margin-top: 12px;">
+        This key does not expire
+    </div>
+</div>
+
+{% endblock %}

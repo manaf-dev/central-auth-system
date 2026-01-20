@@ -1,0 +1,164 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="format-detection" content="date=no" />
+    <meta name="format-detection" content="address=no" />
+    <meta name="format-detection" content="email=no" />
+    <meta name="x-apple-disable-message-reformatting" />
+    
+    <title>{% block title %}Central Authentication System{% endblock %}</title>
+    
+    <style type="text/css">
+        /* Email Reset */
+        body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+        table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+        img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+        
+        /* Body */
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 15px; line-height: 1.5; color: #172B4D; background-color: #F4F5F7; }
+        
+        /* Typography */
+        h1, h2, h3, h4 { margin: 0 0 16px 0; font-weight: 600; line-height: 1.2; color: #172B4D; }
+        h1 { font-size: 24px; } h2 { font-size: 20px; } h3 { font-size: 18px; } h4 { font-size: 16px; }
+        p { margin: 0 0 16px 0; line-height: 1.6; color: #172B4D; }
+        a { color: #0052CC; text-decoration: none; }
+        
+        /* Components */
+        .button { display: inline-block; padding: 12px 32px; font-size: 15px; font-weight: 500; text-decoration: none; border-radius: 3px; text-align: center; line-height: 1.5; }
+        .button-primary { background-color: #0052CC; color: #FFFFFF; }
+        .button-secondary { background-color: #FFFFFF; color: #0052CC; border: 1px solid #0052CC; }
+        .button-large { padding: 14px 40px; font-size: 16px; }
+        
+        .otp-container { text-align: center; margin: 24px 0; padding: 24px; background-color: #F4F5F7; border-radius: 3px; }
+        .otp-label { font-size: 13px; font-weight: 500; color: #5E6C84; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; }
+        .otp-code { font-size: 32px; font-weight: 600; letter-spacing: 8px; color: #172B4D; font-family: 'Courier New', Courier, monospace; }
+        .otp-expiry { font-size: 13px; color: #5E6C84; margin-top: 12px; }
+        
+        .notice { padding: 16px; margin: 24px 0; border-radius: 3px; }
+        .notice-info { background-color: #DEEBFF; color: #0747A6; }
+        .notice-success { background-color: #E3FCEF; color: #006644; }
+        .notice-warning { background-color: #FFFAE6; color: #974F0C; }
+        .notice-error { background-color: #FFEBE6; color: #BF2600; }
+        
+        .card { background-color: #FAFBFC; border: 1px solid #DFE1E6; border-radius: 3px; padding: 20px; margin: 24px 0; }
+        .card-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; color: #172B4D; }
+        
+        .info-table { width: 100%; margin: 20px 0; border-collapse: collapse; }
+        .info-table tr { border-bottom: 1px solid #EBECF0; }
+        .info-table tr:last-child { border-bottom: none; }
+        .info-table td { padding: 12px 0; font-size: 14px; }
+        .info-label { font-weight: 500; color: #5E6C84; width: 35%; }
+        .info-value { color: #172B4D; }
+        
+        .badge { display: inline-block; padding: 3px 8px; font-size: 11px; font-weight: 600; border-radius: 3px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .badge-success { background-color: #E3FCEF; color: #006644; }
+        .badge-primary { background-color: #DEEBFF; color: #0747A6; }
+        
+        .divider { height: 1px; background-color: #DFE1E6; margin: 24px 0; border: none; }
+        .help-section { text-align: center; margin: 24px 0; padding: 20px; background-color: #F4F5F7; border-radius: 3px; }
+        .help-title { font-size: 15px; font-weight: 600; color: #172B4D; margin-bottom: 8px; }
+        .help-text { font-size: 14px; color: #5E6C84; margin-bottom: 16px; line-height: 1.5; }
+        
+        .credentials-container { background-color: #F4F5F7; padding: 20px; border-radius: 3px; margin: 24px 0; border: 1px solid #DFE1E6; }
+        .credentials-label { font-size: 13px; font-weight: 500; color: #5E6C84; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .credentials-value { font-size: 15px; font-weight: 500; color: #172B4D; font-family: 'Courier New', Courier, monospace; word-break: break-all; }
+        .credentials-note { margin-top: 12px; font-size: 13px; color: #5E6C84; }
+        
+        /* Mobile */
+        @media only screen and (max-width: 600px) {
+            .button { display: block; width: 100%; margin-bottom: 12px; }
+            .otp-code { font-size: 28px; letter-spacing: 6px; }
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body style="margin: 0; padding: 0; background-color: #F4F5F7; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;">
+    
+    <!-- Preheader text (hidden but shows in email preview) -->
+    <div style="display: none; max-height: 0px; overflow: hidden; opacity: 0;">
+        {% block preheader %}{% endblock %}
+    </div>
+    
+    <!-- Email Wrapper -->
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color: #F4F5F7; padding: 32px 0;">
+        <tr>
+            <td align="center">
+                
+                <!-- Email Container -->
+                <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width: 600px; background-color: #FFFFFF;">
+                    
+                    <!-- Email Header -->
+                    <tr>
+                        <td style="background-color: #0052CC; padding: 24px 40px; text-align: center;">
+                            {% block header %}
+                            <div style="margin: 0;">
+                                {% block logo %}
+                                <h1 style="color: #FFFFFF; margin: 0; font-size: 20px; font-weight: 600; letter-spacing: 0.3px;">
+                                    {% block header_title %}Central Authentication System{% endblock %}
+                                </h1>
+                                {% endblock %}
+                            </div>
+                            {% endblock %}
+                        </td>
+                    </tr>
+                    
+                    <!-- Email Body -->
+                    <tr>
+                        <td style="padding: 40px;">
+                            {% block greeting %}
+                            <p style="font-size: 16px; font-weight: 500; margin-bottom: 16px; color: #172B4D;">
+                                Hello{% if name %} {{ name }}{% endif %},
+                            </p>
+                            {% endblock %}
+                            
+                            {% block content %}
+                            <!-- Main email content goes here -->
+                            {% endblock %}
+                        </td>
+                    </tr>
+                    
+                    <!-- Email Footer -->
+                    <tr>
+                        <td style="background-color: #F4F5F7; padding: 24px 40px; text-align: center; border-top: 1px solid #DFE1E6;">
+                            {% block footer %}
+                            <p style="margin: 0 0 8px 0; font-size: 12px; color: #8993A4; line-height: 1.5;">
+                                {% block footer_company %}
+                                &copy; {{ current_year|default:"2025" }} Veryfy. All rights reserved.
+                                {% endblock %}
+                            </p>
+                            
+                            <!-- <p style="margin: 0 0 12px 0; font-size: 12px; color: #8993A4; line-height: 1.5;">
+                                {% block footer_address %}
+                                123 Security Boulevard, Tech District, TC 12345
+                                {% endblock %}
+                            </p> -->
+                            
+                            <p style="margin: 0; font-size: 12px; line-height: 1.5;">
+                                {% block footer_links %}
+                                {% if privacy_url %}<a href="{{ privacy_url }}" style="color: #5E6C84; text-decoration: none; margin: 0 8px;">Privacy Policy</a>{% endif %}
+                                {% if terms_url %}<a href="{{ terms_url }}" style="color: #5E6C84; text-decoration: none; margin: 0 8px;">Terms of Service</a>{% endif %}
+                                {% if contact_url %}<a href="{{ contact_url }}" style="color: #5E6C84; text-decoration: none; margin: 0 8px;">Contact Support</a>{% endif %}
+                                {% endblock %}
+                            </p>
+                            
+                            {% block footer_extra %}{% endblock %}
+                            {% endblock %}
+                        </td>
+                    </tr>
+                    
+                </table>
+                <!-- End Email Container -->
+                
+            </td>
+        </tr>
+    </table>
+    <!-- End Email Wrapper -->
+    
+</body>
+</html>
