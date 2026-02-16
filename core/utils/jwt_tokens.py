@@ -4,6 +4,14 @@ import jwt
 from django.conf import settings
 
 
+def _require_private_key() -> str:
+    if not settings.CAS_JWT_PRIVATE_KEY_PEM:
+        raise RuntimeError(
+            "CAS JWT private key is not configured. Generate private_key.pem/public_key.pem first."
+        )
+    return settings.CAS_JWT_PRIVATE_KEY_PEM
+
+
 def issue_access_token(*, user_id: str, app_client_id: str) -> str:
     now = int(time.time())
     payload = {
@@ -15,7 +23,7 @@ def issue_access_token(*, user_id: str, app_client_id: str) -> str:
     }
     headers = {"kid": settings.CAS_ACTIVE_KID, "typ": "JWT"}
     return jwt.encode(
-        payload, settings.CAS_JWT_PRIVATE_KEY_PEM, algorithm="RS256", headers=headers
+        payload, _require_private_key(), algorithm="RS256", headers=headers
     )
 
 
@@ -34,5 +42,5 @@ def issue_app_token(*, app_client_id: str) -> str:
     }
     headers = {"kid": settings.CAS_ACTIVE_KID, "typ": "JWT"}
     return jwt.encode(
-        payload, settings.CAS_JWT_PRIVATE_KEY_PEM, algorithm="RS256", headers=headers
+        payload, _require_private_key(), algorithm="RS256", headers=headers
     )

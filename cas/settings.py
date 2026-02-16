@@ -229,8 +229,8 @@ CAS_REFRESH_TOKEN_TTL_DAYS = config("CAS_REFRESH_TOKEN_TTL_DAYS", cast=int)
 private_path = BASE_DIR / "private_key.pem"
 public_path = BASE_DIR / "public_key.pem"
 
-CAS_JWT_PRIVATE_KEY_PEM = private_path.read_text()
-CAS_JWT_PUBLIC_KEY_PEM = public_path.read_text()
+CAS_JWT_PRIVATE_KEY_PEM = private_path.read_text() if private_path.exists() else None
+CAS_JWT_PUBLIC_KEY_PEM = public_path.read_text() if public_path.exists() else None
 
 
 SLOW_REQUEST_THRESHOLD = 1.0  # Log requests slower than 1 second

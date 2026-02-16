@@ -21,6 +21,8 @@ class ApplicationTokenAuthentication(BaseAuthentication):
             return None
 
         token = header.split(" ", 1)[1].strip()
+        if not settings.CAS_JWT_PUBLIC_KEY_PEM:
+            raise AuthenticationFailed("cas_public_key_not_configured")
         try:
             payload = jwt.decode(
                 token,

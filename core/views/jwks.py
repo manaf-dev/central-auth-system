@@ -15,6 +15,11 @@ def jwks_view(request):
     JWKS for an RSA public key.
     For multiple keys (rotation), return multiple entries.
     """
+    if not settings.CAS_JWT_PUBLIC_KEY_PEM:
+        return JsonResponse(
+            {"detail": "JWKS unavailable until RSA keys are generated."}, status=503
+        )
+
     pub = serialization.load_pem_public_key(
         settings.CAS_JWT_PUBLIC_KEY_PEM.encode("utf-8"), backend=default_backend()
     )
