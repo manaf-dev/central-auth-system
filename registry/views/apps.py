@@ -38,7 +38,7 @@ class ApplicationViewSet(viewsets.ViewSet):
         )
         serializer.is_valid(raise_exception=True)
         application, client_secret = create_application(
-            serializer.validated_data["app_name"],
+            serializer.validated_data["name"],
             request.user.id,
         )
 
@@ -58,7 +58,7 @@ class ApplicationViewSet(viewsets.ViewSet):
             )
 
         logger.info(
-            f"Retrieved application {application.app_name} for user {request.user.email}"
+            f"Retrieved application {application.name} for user {request.user.email}"
         )
         context = get_application_info(request, application)
         return Response(context, status=status.HTTP_200_OK)

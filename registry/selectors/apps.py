@@ -23,9 +23,9 @@ def get_application_by_client_id(client_id: str, status=ApplicationStatus.ACTIVE
         return None
 
 
-def get_application_by_name(app_name: str, status=ApplicationStatus.ACTIVE):
+def get_application_by_name(name: str, status=ApplicationStatus.ACTIVE):
     try:
-        return Application.objects.get(app_name=app_name, status=status)
+        return Application.objects.get(name=name, status=status)
     except Application.DoesNotExist:
         return None
 

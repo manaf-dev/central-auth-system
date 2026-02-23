@@ -17,7 +17,7 @@ logger = logging.getLogger(__name__)
 @log_performance("create_application")
 @transaction.atomic
 def create_application(
-    app_name: str,
+    name: str,
     created_by: uuid.UUID,
 ):
     """
@@ -38,7 +38,7 @@ def create_application(
     encrypted_client_secret = encrypt_key(plain_client_secret)
 
     application = Application.objects.create(
-        name=app_name,
+        name=name,
         client_secret_hash=encrypted_client_secret,
         status=ApplicationStatus.ACTIVE,
         created_by=created_by,

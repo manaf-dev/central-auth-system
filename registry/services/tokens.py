@@ -89,7 +89,7 @@ def refresh_access_token(refresh_token_string):
         # Token reuse detected! This is a security issue
         log_suspicious_activity(
             "revoked_token_reuse",
-            f"Attempt to reuse revoked refresh token for application {refresh_token.application.app_name}",
+            f"Attempt to reuse revoked refresh token for application {refresh_token.application.name}",
             application_id=str(refresh_token.application.id),
         )
         raise ValidationException("Refresh token has been revoked")

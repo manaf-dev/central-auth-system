@@ -166,12 +166,12 @@ def log_failed_login(sender, credentials, request, **kwargs):
 def log_token_issued(application, token_type="access"):
     """Log when a token is issued"""
     security_logger.info(
-        f"Token issued: {token_type} for {application.app_name}",
+        f"Token issued: {token_type} for {application.name}",
         extra={
             "event_type": "token_issued",
             "token_type": token_type,
             "application_id": str(application.id),
-            "application_name": application.app_name,
+            "application_name": application.name,
         },
     )
 
@@ -179,11 +179,11 @@ def log_token_issued(application, token_type="access"):
 def log_token_refreshed(application):
     """Log when tokens are refreshed"""
     security_logger.info(
-        f"Tokens refreshed for {application.app_name}",
+        f"Tokens refreshed for {application.name}",
         extra={
             "event_type": "token_refreshed",
             "application_id": str(application.id),
-            "application_name": application.app_name,
+            "application_name": application.name,
         },
     )
 
@@ -191,12 +191,12 @@ def log_token_refreshed(application):
 def log_token_revoked(application, token_type="access", reason="manual"):
     """Log when a token is revoked"""
     security_logger.warning(
-        f"Token revoked: {token_type} for {application.app_name}",
+        f"Token revoked: {token_type} for {application.name}",
         extra={
             "event_type": "token_revoked",
             "token_type": token_type,
             "application_id": str(application.id),
-            "application_name": application.app_name,
+            "application_name": application.name,
             "reason": reason,
         },
     )
@@ -213,11 +213,11 @@ def log_suspicious_activity(event_type, description, **kwargs):
 def log_application_registered(application, user):
     """Log when a new application is registered"""
     security_logger.info(
-        f"New application registered: {application.app_name}",
+        f"New application registered: {application.name}",
         extra={
             "event_type": "application_registered",
             "application_id": str(application.id),
-            "application_name": application.app_name,
+            "application_name": application.name,
             "registered_by": user.email if user else "Anonymous",
         },
     )
