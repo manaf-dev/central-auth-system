@@ -7,23 +7,21 @@ class ApplicationSerializer(serializers.ModelSerializer):
     class Meta:
         model = Application
         fields = [
-            "app_name",
+            "name",
             "client_id",
             "status",
-            "is_active",
             "created_at",
             "updated_at",
         ]
         read_only_fields = [
             "client_id",
             "status",
-            "is_active",
             "created_at",
             "updated_at",
         ]
 
     def validate_app_name(self, value):
-        if Application.objects.filter(app_name=value).exists():
+        if Application.objects.filter(name=value).exists():
             raise serializers.ValidationError(
                 "Application with this name already exists"
             )

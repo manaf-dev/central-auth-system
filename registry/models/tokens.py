@@ -35,7 +35,7 @@ class AccessToken(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"Access token for {self.application.app_name}"
+        return f"Access token for {self.application.name}"
 
     def is_expired(self):
         """Check if token is expired"""
@@ -100,7 +100,7 @@ class RefreshToken(models.Model):
         ordering = ["-created_at"]
 
     def __str__(self):
-        return f"{self.application.app_name} - Refresh Token"
+        return f"{self.application.name} - Refresh Token"
 
     def is_expired(self):
         """Check if refresh token is expired"""

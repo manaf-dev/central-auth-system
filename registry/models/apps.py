@@ -62,7 +62,7 @@ class UserApplication(models.Model):
     deleted_at = models.DateTimeField(blank=True, null=True)
 
     def __str__(self):
-        return f"{self.user.email} - {self.application.app_name}"
+        return f"{self.user.email} - {self.application.name}"
 
     class Meta:
         constraints = [
