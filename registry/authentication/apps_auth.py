@@ -17,10 +17,14 @@ class ApplicationTokenAuthentication(BaseAuthentication):
         Authenticate the request and return a two-tuple of (application, token).
         """
         header = request.headers.get("Authorization", "")
-        if not header.startswith("Bearer "):
+        if not header:
             return None
 
-        token = header.split(" ", 1)[1].strip()
+        parts = header.split()
+        if len(parts) != 2 or parts[0].lower() != "bearer":
+            raise AuthenticationFailed("invalid_authorization_header")
+
+        token = parts[1].strip()
         if not settings.CAS_JWT_PUBLIC_KEY_PEM:
             raise AuthenticationFailed("cas_public_key_not_configured")
         try:
@@ -41,4 +45,5 @@ class ApplicationTokenAuthentication(BaseAuthentication):
             raise AuthenticationFailed("invalid_token_type")
 
         request.app_client_id = payload["sub"]
+        request.app_token_jti = payload.get("jti")
         return (None, token)

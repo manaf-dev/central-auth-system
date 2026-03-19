@@ -20,11 +20,15 @@ class IsAuthenticatedApplication(BasePermission):
         Check if the request is authenticated with a valid application.
         """
         # Check if the request has an app_client_id
-        if not request.app_client_id:
+        app_client_id = getattr(request, "app_client_id", None)
+        if not app_client_id:
             return False
 
-        application = get_application_by_client_id(request.app_client_id)
+        application = get_application_by_client_id(app_client_id)
         if not application:
             return False
 
-        return application.status == ApplicationStatus.ACTIVE
+        if application.status != ApplicationStatus.ACTIVE:
+            return False
+
+        return True

@@ -80,6 +80,10 @@ REST_FRAMEWORK = {
     ),
     # "DEFAULT_PERMISSION_CLASSES": ("rest_framework.permissions.IsAuthenticated",),
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+    "DEFAULT_THROTTLE_RATES": {
+        "cas_client_token": config("CAS_CLIENT_TOKEN_RATE", default="30/min"),
+        "cas_user_auth": config("CAS_USER_AUTH_RATE", default="20/min"),
+    },
 }
 
 SIMPLE_JWT = {

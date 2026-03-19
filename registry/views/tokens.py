@@ -1,7 +1,9 @@
+from django.conf import settings
 from rest_framework import status, viewsets
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 
+from core.throttles import ClientTokenRateThrottle
 from core.utils.exceptions import ValidationException
 from core.utils.jwt_tokens import issue_app_token
 from core.utils.validators import validate_posted_data
@@ -16,6 +18,7 @@ class ApplicationAuthViewSet(viewsets.ViewSet):
     """
 
     permission_classes = [AllowAny]
+    throttle_classes = [ClientTokenRateThrottle]
 
     @token_schema
     def token(self, request):
@@ -35,10 +38,10 @@ class ApplicationAuthViewSet(viewsets.ViewSet):
                 status=status.HTTP_401_UNAUTHORIZED,
             )
 
-        token = issue_app_token(app_client_id=application.client_id)
+        token = issue_app_token(app_client_id=str(application.client_id))
         context = {
             "access_token": token,
             "token_type": "Bearer",
-            "expires_in": 3600,
+            "expires_in": settings.CAS_APP_TOKEN_TTL_SECONDS,
         }
         return Response(context, status=status.HTTP_200_OK)
