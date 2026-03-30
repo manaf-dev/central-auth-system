@@ -14,8 +14,6 @@ from users.serializers.accounts import UserAccountSerializer
 class UserViewset(viewsets.ViewSet):
     authentication_classes = [ApplicationTokenAuthentication]
     permission_classes = [IsAuthenticatedApplication]
-    
-
 
     @retrieve_user_schema
     def retrieve_account(self, request, user_id):
