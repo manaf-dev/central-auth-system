@@ -1,4 +1,5 @@
 import time
+import uuid
 
 import jwt
 from django.conf import settings
@@ -20,6 +21,8 @@ def issue_access_token(*, user_id: str, app_client_id: str) -> str:
         "aud": app_client_id,  # app client_id
         "iat": now,
         "exp": now + settings.CAS_ACCESS_TOKEN_TTL_SECONDS,
+        "jti": str(uuid.uuid4()),
+        "typ": "user",
     }
     headers = {"kid": settings.CAS_ACTIVE_KID, "typ": "JWT"}
     return jwt.encode(
@@ -38,6 +41,7 @@ def issue_app_token(*, app_client_id: str) -> str:
         "aud": "cas",
         "iat": now,
         "exp": now + settings.CAS_APP_TOKEN_TTL_SECONDS,
+        "jti": str(uuid.uuid4()),
         "typ": "app",
     }
     headers = {"kid": settings.CAS_ACTIVE_KID, "typ": "JWT"}

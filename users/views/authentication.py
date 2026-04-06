@@ -7,6 +7,7 @@ from rest_framework.exceptions import NotAcceptable, NotFound
 from rest_framework.response import Response
 from rest_framework_simplejwt.tokens import RefreshToken
 
+from core.throttles import UserAuthRateThrottle
 from core.utils.emails import AuthenticationEmailUtils
 from core.utils.exceptions import ValidationException
 from core.utils.jwt_tokens import issue_access_token
@@ -27,6 +28,7 @@ from users.selectors.accounts import get_user_by_id, user_info
 from users.serializers.authentication import UserSignupSerializer
 from users.services.accounts import authenticate_user, create_user_account
 from users.services.authentication import (
+    activate_user_membership_for_app,
     mint_refresh_token,
     refresh_token,
     signup_user_for_app,
@@ -40,9 +42,11 @@ from users.services.verification import (
 
 logger = logging.getLogger(__name__)
 
+
 class AuthenticationViewset(viewsets.ViewSet):
     authentication_classes = [ApplicationTokenAuthentication]
     permission_classes = [IsAuthenticatedApplication]
+    throttle_classes = [UserAuthRateThrottle]
 
     @user_signup_schema
     def signup(self, request):
@@ -52,7 +56,7 @@ class AuthenticationViewset(viewsets.ViewSet):
         serializer = UserSignupSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
 
-        user, otp, app = signup_user_for_app(
+        user, otp, app, membership_status = signup_user_for_app(
             app_client_id=request.app_client_id,
             email=serializer.validated_data["email"],
             password=serializer.validated_data["password"],
@@ -62,20 +66,16 @@ class AuthenticationViewset(viewsets.ViewSet):
             phone_number=serializer.validated_data.get("phone_number", ""),
         )
 
-        # Send verification email with otp
-        threading.Thread(
-            target=AuthenticationEmailUtils().email_verification,
-            args=[user, otp],
-        ).start()
-
         context = {
             "user_id": str(user.id),
             "email": user.email,
             "app": app.name,
+            "membership_status": membership_status,
+            "detail": "Account created successfully.",
+            "verification_otp": otp,
         }
         return Response(context, status=status.HTTP_201_CREATED)
 
-    
     @user_signin_schema
     def sign_in(self, request: HttpRequest):
         """Sign in a user"""
@@ -147,11 +147,10 @@ class AuthenticationViewset(viewsets.ViewSet):
             context = {"detail": "Verification failed"}
             raise NotAcceptable(context)
 
-        email_thread = threading.Thread(
-            target=AuthenticationEmailUtils().email_verified_confirmation,
-            args=[user],
+        activate_user_membership_for_app(
+            user_id=user.id,
+            app_client_id=request.app_client_id,
         )
-        email_thread.start()
 
         context = {"detail": "Email verified successfully"}
         return Response(context, status=status.HTTP_200_OK)
@@ -199,16 +198,12 @@ class AuthenticationViewset(viewsets.ViewSet):
             raise ValidationException(errors)
 
         user, token = create_password_reset_token(request.data["email"])
-        if user and token:
-            email_thread = threading.Thread(
-                target=AuthenticationEmailUtils().password_reset_request,
-                args=[user, token],
-            )
-            email_thread.start()
 
         context = {
-            "detail": "If this email exists, you will receive a password reset link"
+            "detail": "If this email exists, you will receive a password reset link",
+            "reset_otp": token,
         }
+
         return Response(context, status=status.HTTP_200_OK)
 
     @confirm_password_reset_schema
@@ -224,17 +219,13 @@ class AuthenticationViewset(viewsets.ViewSet):
             request.data["email"], request.data["otp"], request.data["new_password"]
         )
 
-        email_thread = threading.Thread(
-            target=AuthenticationEmailUtils().password_reset_confirmation, args=[user]
-        )
-        email_thread.start()
-
         context = {"detail": "Password reset successful"}
         return Response(context, status=status.HTTP_200_OK)
 
 
 class EmployeeAuthenticationViewset(viewsets.ViewSet):
-    
+    throttle_classes = [UserAuthRateThrottle]
+
     @user_employee_signup_schema
     def signup_employee(self, request):
         """
@@ -274,7 +265,7 @@ class EmployeeAuthenticationViewset(viewsets.ViewSet):
         if not user.has_role("EMPLOYEE"):
             context = {"detail": "Access denied"}
             raise NotAcceptable(context)
-        
+
         token = RefreshToken.for_user(user)
         user_data = user_info(request, user)
         context = {
@@ -312,11 +303,10 @@ class EmployeeAuthenticationViewset(viewsets.ViewSet):
 
         user, token = create_password_reset_token(request.data["email"])
         if user and token:
-            email_thread = threading.Thread(
+            threading.Thread(
                 target=AuthenticationEmailUtils().password_reset_request,
                 args=[user, token],
-            )
-            email_thread.start()
+            ).start()
 
         context = {
             "detail": "If this email exists, you will receive a password reset link"
@@ -336,10 +326,9 @@ class EmployeeAuthenticationViewset(viewsets.ViewSet):
             request.data["email"], request.data["otp"], request.data["new_password"]
         )
 
-        email_thread = threading.Thread(
+        threading.Thread(
             target=AuthenticationEmailUtils().password_reset_confirmation, args=[user]
-        )
-        email_thread.start()
+        ).start()
 
         context = {"detail": "Password reset successful"}
         return Response(context, status=status.HTTP_200_OK)

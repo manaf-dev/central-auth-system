@@ -34,7 +34,7 @@ def create_user_account(email: str, password: str, **kwargs):
 
     except Exception as e:
         logger.error("User account creation failed for email %s: %s", email, e)
-        context = {"detail": "Account creation failed", "errors": [str(e)]}
+        context = {"detail": "Account creation failed"}
         raise UnprocessableEntityException(context)
 
     logger.info("Successfully created user account for email %s", email)

@@ -20,7 +20,7 @@ class ApplicationSerializer(serializers.ModelSerializer):
             "updated_at",
         ]
 
-    def validate_app_name(self, value):
+    def validate_name(self, value):
         if Application.objects.filter(name=value).exists():
             raise serializers.ValidationError(
                 "Application with this name already exists"

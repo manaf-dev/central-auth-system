@@ -7,6 +7,7 @@ from rest_framework.exceptions import NotAcceptable
 from core.utils.exceptions import AlreadyReported
 from core.utils.performance_monitoring import log_performance
 from core.utils.scripts import generate_otp
+from users.models.accounts import UserStatus
 from users.models.verification import PasswordResetToken, VerificationToken
 from users.selectors.accounts import get_user_by_email
 from users.selectors.verification import (
@@ -19,7 +20,6 @@ from users.serializers.verification import (
 )
 
 logger = logging.getLogger(__name__)
-from users.models.accounts import UserStatus
 
 
 @log_performance("create_password_reset_token")
@@ -33,12 +33,21 @@ def create_password_reset_token(email: str):
         return None, None
 
     otp = generate_otp()
-    PasswordResetToken.objects.create(
-        email=email,
-        otp=otp,
-        time_generated=timezone.now(),
-        expiry_date=timezone.now() + timedelta(minutes=10),
-    )
+    token = get_password_reset_token(email)
+    now = timezone.now()
+    expiry = now + timedelta(minutes=10)
+    if token:
+        token.otp = otp
+        token.time_generated = now
+        token.expiry_date = expiry
+        token.save(update_fields=["otp", "time_generated", "expiry_date"])
+    else:
+        PasswordResetToken.objects.create(
+            email=email,
+            otp=otp,
+            time_generated=now,
+            expiry_date=expiry,
+        )
     logger.info("Password reset token created for email %s", email)
     return user, otp
 
@@ -88,19 +97,26 @@ def update_password_reset_token(data: dict, token_object: PasswordResetToken):
 @log_performance("create_verification_token")
 def create_verification_token(email: str, pin: str):
     """Create verification token object"""
-    if not get_verification_token(email):
+    token = get_verification_token(email)
+    now = timezone.now()
+    expiry = now + timedelta(minutes=10)
+    if not token:
         VerificationToken.objects.create(
             email=email,
             otp=pin,
-            time_generated=timezone.now(),
-            expiry_date=timezone.now() + timedelta(minutes=10),
+            time_generated=now,
+            expiry_date=expiry,
         )
         logger.info("Verification token created for email %s", email)
         return True
-    logger.warning(
-        "Verification token creation failed for email %s: Token already exists", email
-    )
-    return False
+
+    token.otp = pin
+    token.time_generated = now
+    token.expiry_date = expiry
+    token.verified = False
+    token.save(update_fields=["otp", "time_generated", "expiry_date", "verified"])
+    logger.info("Verification token rotated for email %s", email)
+    return True
 
 
 @log_performance("update_verification_token")
