@@ -71,7 +71,7 @@ class AuthenticationViewset(viewsets.ViewSet):
             "email": user.email,
             "app": app.name,
             "membership_status": membership_status,
-            "detail": "Account created successfully.",
+            "detail": "Account created successfully. Please check your email for the verification OTP.",
             "verification_otp": otp,
         }
         return Response(context, status=status.HTTP_201_CREATED)
