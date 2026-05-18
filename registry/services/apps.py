@@ -6,8 +6,6 @@ from secrets import compare_digest
 from django.contrib.auth.hashers import check_password, identify_hasher, make_password
 from django.db import transaction
 
-from core.middleware.security_logging import log_application_registered
-from core.utils.performance_monitoring import log_performance
 from registry.models.apps import Application, ApplicationStatus
 from registry.selectors.apps import get_application_by_client_id
 from registry.utils import decrypt_key
@@ -47,7 +45,6 @@ def _verify_client_secret(application: Application, provided_secret: str) -> boo
     return True
 
 
-@log_performance("create_application")
 @transaction.atomic
 def create_application(
     name: str,
@@ -75,12 +72,15 @@ def create_application(
         created_by=created_by,
     )
     user = get_user_by_id(user_id=created_by)
-    log_application_registered(application=application, user=user)
+    logger.info(
+        "New application registered: %s by %s",
+        application.name,
+        user.email if user else "Unknown",
+    )
 
     return application, plain_client_secret
 
 
-@log_performance("delete_application")
 @transaction.atomic
 def delete_application(client_id: uuid.UUID) -> bool:
     """
@@ -97,7 +97,6 @@ def delete_application(client_id: uuid.UUID) -> bool:
     return True
 
 
-@log_performance("authenticate_application")
 def authenticate_application(client_id: str, client_secret: str):
     """
     Verify application credentials.
