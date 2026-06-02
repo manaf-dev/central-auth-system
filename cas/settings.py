@@ -69,9 +69,6 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
-    # logging middleware
-    "core.middleware.request_logging.RequestLoggingMiddleware",
-    "core.middleware.security_logging.SecurityLoggingMiddleware",
 ]
 
 REST_FRAMEWORK = {
@@ -237,120 +234,76 @@ CAS_JWT_PRIVATE_KEY_PEM = private_path.read_text() if private_path.exists() else
 CAS_JWT_PUBLIC_KEY_PEM = public_path.read_text() if public_path.exists() else None
 
 
-SLOW_REQUEST_THRESHOLD = 1.0  # Log requests slower than 1 second
-LOG_RESPONSE_BODY = False
-
-# Logging Configuration
+# Logging
 LOG_DIR = BASE_DIR / "logs"
-GENERAL_LOG = LOG_DIR / "cas.log"
-ERROR_LOG = LOG_DIR / "error.log"
-SECURITY_LOG = LOG_DIR / "security.log"
-API_LOG = LOG_DIR / "api.log"
-# DATABASE_LOG = LOG_DIR / "database.log"
-PERFORMANCE_LOG = LOG_DIR / "performance.log"
+LOG_DIR.mkdir(exist_ok=True)
 
-# LOGGING = {
-#     "version": 1,
-#     "disable_existing_loggers": False,
-#     "formatters": {
-#         "verbose": {
-#             "format": "{levelname} {asctime} {module} {process:d} {thread:d} {message}",
-#             "style": "{",
-#             "datefmt": "%Y-%m-%d %H:%M:%S",
-#         },
-#         "simple": {
-#             "format": "{levelname} {message}",
-#             "style": "{",
-#             "datefmt": "%Y-%m-%d %H:%M:%S",
-#         },
-#         "security": {
-#             "format": "{asctime} {levelname} {message}",
-#             "style": "{",
-#             "datefmt": "%Y-%m-%d %H:%M:%S",
-#         },
-#         "api": {
-#             "format": "{asctime} {levelname} {message}",
-#             "style": "{",
-#             "datefmt": "%Y-%m-%d %H:%M:%S",
-#         },
-#     },
-#     "handlers": {
-#         "console": {
-#             "level": "DEBUG",
-#             "class": "logging.StreamHandler",
-#             "formatter": "simple",
-#         },
-#         "general_file": {
-#             "level": "INFO",
-#             "class": "logging.handlers.RotatingFileHandler",
-#             "filename": str(GENERAL_LOG),
-#             "maxBytes": 1024 * 1024 * 10,  # 10 MB
-#             "backupCount": 5,
-#             "formatter": "verbose",
-#         },
-#         "error_file": {
-#             "level": "ERROR",
-#             "class": "logging.handlers.RotatingFileHandler",
-#             "filename": str(ERROR_LOG),
-#             "maxBytes": 1024 * 1024 * 10,  # 10 MB
-#             "backupCount": 10,
-#             "formatter": "verbose",
-#         },
-#         "security_file": {
-#             "level": "WARNING",
-#             "class": "logging.handlers.RotatingFileHandler",
-#             "filename": str(SECURITY_LOG),
-#             "maxBytes": 1024 * 1024 * 10,  # 10 MB
-#             "backupCount": 30,
-#             "formatter": "security",
-#         },
-#         "api_file": {
-#             "level": "INFO",
-#             "class": "logging.handlers.RotatingFileHandler",
-#             "filename": str(API_LOG),
-#             "maxBytes": 1024 * 1024 * 50,  # 50 MB
-#             "backupCount": 5,
-#             "formatter": "api",
-#         },
-#         "performance_file": {
-#             "level": "WARNING",
-#             "class": "logging.handlers.RotatingFileHandler",
-#             "filename": str(PERFORMANCE_LOG),
-#             "maxBytes": 1024 * 1024 * 20,  # 20 MB
-#             "backupCount": 10,
-#             "formatter": "verbose",
-#         },
-#     },
-#     "loggers": {
-#         "django": {
-#             "handlers": ["console", "general_file", "error_file"],
-#             "level": "INFO",
-#             "propagate": True,
-#         },
-#         "django.request": {
-#             "handlers": ["error_file"],
-#             "level": "ERROR",
-#             "propagate": False,
-#         },
-#         "django.server": {
-#             "handlers": ["general_file", "error_file"],
-#             "level": "INFO",
-#             "propagate": False,
-#         },
-#         "security": {
-#             "handlers": ["security_file"],
-#             "level": "WARNING",
-#             "propagate": False,
-#         },
-#         "api": {
-#             "handlers": ["api_file"],
-#             "level": "INFO",
-#             "propagate": False,
-#         },
-#         "performance": {
-#             "handlers": ["performance_file"],
-#             "level": "WARNING",
-#             "propagate": False,
-#         },
-#     },
-# }
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "verbose": {
+            "format": "{asctime} {levelname} {name} {message}",
+            "style": "{",
+            "datefmt": "%Y-%m-%d %H:%M:%S",
+        },
+        "simple": {
+            "format": "{levelname} {message}",
+            "style": "{",
+        },
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "simple",
+        },
+        # General log file — everything INFO and above
+        "file": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "filename": str(LOG_DIR / "cas.log"),
+            "maxBytes": 10 * 1024 * 1024,  # 10 MB
+            "backupCount": 5,
+            "formatter": "verbose",
+            "level": "INFO",
+        },
+        # Error log file — only ERROR and above
+        "error_file": {
+            "class": "logging.handlers.RotatingFileHandler",
+            "filename": str(LOG_DIR / "error.log"),
+            "maxBytes": 10 * 1024 * 1024,  # 10 MB
+            "backupCount": 10,
+            "formatter": "verbose",
+            "level": "ERROR",
+        },
+    },
+    "loggers": {
+        # Django internals
+        "django": {
+            "handlers": ["console", "file", "error_file"],
+            "level": "INFO",
+        },
+        "django.server": {
+            "handlers": ["console", "file"],
+            "level": "INFO",
+            "propagate": False,
+        },
+        "django.request": {
+            "handlers": ["console", "file", "error_file"],
+            "level": "ERROR",
+            "propagate": False,
+        },
+        # Application loggers — catch all app modules
+        "users": {
+            "handlers": ["console", "file", "error_file"],
+            "level": "DEBUG" if DEBUG else "INFO",
+        },
+        "registry": {
+            "handlers": ["console", "file", "error_file"],
+            "level": "DEBUG" if DEBUG else "INFO",
+        },
+        "core": {
+            "handlers": ["console", "file", "error_file"],
+            "level": "DEBUG" if DEBUG else "INFO",
+        },
+    },
+}

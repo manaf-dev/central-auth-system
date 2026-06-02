@@ -5,7 +5,6 @@ from django.utils import timezone
 from rest_framework.exceptions import NotAcceptable
 
 from core.utils.exceptions import AlreadyReported
-from core.utils.performance_monitoring import log_performance
 from core.utils.scripts import generate_otp
 from users.models.accounts import UserStatus
 from users.models.verification import PasswordResetToken, VerificationToken
@@ -22,7 +21,6 @@ from users.serializers.verification import (
 logger = logging.getLogger(__name__)
 
 
-@log_performance("create_password_reset_token")
 def create_password_reset_token(email: str):
     """Create password reset token object"""
     user = get_user_by_email(email)
@@ -52,7 +50,6 @@ def create_password_reset_token(email: str):
     return user, otp
 
 
-@log_performance("reset_password")
 def reset_password(email: str, otp: str, new_password: str):
     """Reset password"""
     reset_token = get_password_reset_token(email)
@@ -81,7 +78,6 @@ def reset_password(email: str, otp: str, new_password: str):
     return user
 
 
-@log_performance("update_password_reset_token")
 def update_password_reset_token(data: dict, token_object: PasswordResetToken):
     """Update verfication token object"""
     data["time_generated"] = timezone.now()
@@ -94,7 +90,6 @@ def update_password_reset_token(data: dict, token_object: PasswordResetToken):
     return False
 
 
-@log_performance("create_verification_token")
 def create_verification_token(email: str, pin: str):
     """Create verification token object"""
     token = get_verification_token(email)
@@ -119,7 +114,6 @@ def create_verification_token(email: str, pin: str):
     return True
 
 
-@log_performance("update_verification_token")
 def update_verification_token(data: dict, token_object: VerificationToken):
     """Update verfication token object"""
     data["time_generated"] = timezone.now()
@@ -133,7 +127,6 @@ def update_verification_token(data: dict, token_object: VerificationToken):
     return None, serializer.errors
 
 
-@log_performance("verify_email_token")
 def verify_email_token(email: str, otp: str = None):
     """Common token verification logic"""
     token = get_verification_token(email)

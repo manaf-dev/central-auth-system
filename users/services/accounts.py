@@ -5,7 +5,6 @@ from django.db import transaction
 from rest_framework.exceptions import AuthenticationFailed
 
 from core.utils.exceptions import UnprocessableEntityException, UnverifiedAccount
-from core.utils.performance_monitoring import log_performance
 from core.utils.scripts import generate_otp
 from users.models.accounts import UserAccount, UserRole, UserRoleAssignment, UserStatus
 from users.selectors.accounts import get_user_by_email
@@ -16,7 +15,6 @@ USERMODEL = get_user_model()
 logger = logging.getLogger(__name__)
 
 
-@log_performance("create_user_account")
 @transaction.atomic
 def create_user_account(email: str, password: str, **kwargs):
     """Create and return user"""
@@ -41,7 +39,6 @@ def create_user_account(email: str, password: str, **kwargs):
     return user, otp
 
 
-@log_performance("authenticate_user")
 def authenticate_user(email: str, password: str):
     """Authenticate user"""
     user = get_user_by_email(email)
@@ -75,7 +72,6 @@ def authenticate_user(email: str, password: str):
     return user
 
 
-@log_performance("create_account_serializer")
 def create_account(data: dict):
     """ """
     serializer = UserAccountSerializer(data=data)
@@ -85,7 +81,6 @@ def create_account(data: dict):
     return None, serializer.errors
 
 
-@log_performance("update_user_serializer")
 def update_user(data: dict, instance: UserAccount):
     serializer = UserAccountSerializer(data=data, instance=instance, partial=True)
     if serializer.is_valid():
@@ -94,7 +89,6 @@ def update_user(data: dict, instance: UserAccount):
     return None
 
 
-@log_performance("add_role_to_user")
 def add_role_to_user(user: UserAccount, role: str):
     """Add role to user"""
     UserRoleAssignment.objects.create(user=user, role=role)
