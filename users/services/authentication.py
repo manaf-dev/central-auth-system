@@ -21,43 +21,70 @@ from users.services.verification import create_verification_token
 
 @transaction.atomic
 def signup_user_for_app(*, app_client_id: str, email: str, password: str, **profile):
-    app = Application.objects.select_for_update().get(
+    """
+    Signup or register a user for an application.
+
+    Uses email as the unique CAS identifier for users. A single user account can be
+    associated with multiple applications through UserApplication relations.
+
+    Args:
+        app_client_id: The client ID of the application
+        email: Email address (unique identifier for CAS users)
+        password: User's password
+        **profile: Additional user profile data (first_name, last_name, other_names, phone_number)
+
+    Returns:
+        tuple: (user, otp, app, app_membership_status)
+    """
+    app = Application.objects.get(
         client_id=app_client_id, status=ApplicationStatus.ACTIVE
     )
 
-    user, created = UserAccount.objects.get_or_create(
-        email=email,
-        defaults={
-            "first_name": profile.get("first_name", ""),
-            "last_name": profile.get("last_name", ""),
-            "other_names": profile.get("other_names", ""),
-            "phone_number": profile.get("phone_number", ""),
-            "status": UserStatus.PENDING_VERIFICATION,
-        },
-    )
-    if created:
+    # Check if user exists on CAS (using email as unique identifier)
+    user_exists = UserAccount.objects.filter(email=email).exists()
+
+    if user_exists:
+        # User exists: retrieve user
+        user = UserAccount.objects.get(email=email)
+
+        # Check if user already has relation with this application
+        existing_rel = UserApplication.objects.filter(
+            user=user,
+            application=app,
+        ).first()
+
+        if existing_rel:
+            # User already has relation with this app, raise error
+            raise AuthenticationFailed("user_already_exists_for_app")
+        else:
+            # User has no relation with this app: create pending relation
+            rel = UserApplication.objects.create(
+                user=user,
+                application=app,
+                status=UserApplicationStatus.PENDING_APPROVAL,
+            )
+    else:
+        # New user: create account with profile information
+        user = UserAccount.objects.create(
+            email=email,
+            first_name=profile.get("first_name", ""),
+            last_name=profile.get("last_name", ""),
+            other_names=profile.get("other_names", ""),
+            phone_number=profile.get("phone_number", ""),
+            status=UserStatus.PENDING_VERIFICATION,
+        )
         user.set_password(password)
         user.save()
         UserRoleAssignment.objects.get_or_create(user=user, role=UserRole.STANDARD_USER)
-    elif not user.check_password(password):
-        raise AuthenticationFailed("account_exists_invalid_credentials")
 
-    # Existing CAS users must explicitly verify before app membership is ACTIVE.
-    default_status = (
-        UserApplicationStatus.ACTIVE
-        if created
-        else UserApplicationStatus.PENDING_APPROVAL
-    )
-    rel, _ = UserApplication.objects.get_or_create(
-        user=user,
-        application=app,
-        defaults={"status": default_status},
-    )
-    if rel.status in (UserApplicationStatus.DELETED, UserApplicationStatus.REVOKED):
-        rel.status = UserApplicationStatus.PENDING_APPROVAL
-        rel.deleted_at = None
-        rel.save(update_fields=["status", "deleted_at"])
+        # Create app relation with ACTIVE status for new users
+        rel = UserApplication.objects.create(
+            user=user,
+            application=app,
+            status=UserApplicationStatus.ACTIVE,
+        )
 
+    # Generate and store OTP for email verification
     otp = generate_otp()
     create_verification_token(email, otp)
 
