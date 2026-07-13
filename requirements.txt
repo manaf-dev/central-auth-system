@@ -36,6 +36,7 @@ pytz==2025.2
 PyYAML==6.0.3
 referencing==0.37.0
 rpds-py==0.30.0
+ruff==0.17.0
 sib-api-v3-sdk==7.6.0
 six==1.17.0
 sqlparse==0.5.5
