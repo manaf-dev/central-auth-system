@@ -285,3 +285,4 @@ pyrightconfig.json
 .ionide
 
 *.pem
+.ruff_cache
