@@ -28,7 +28,7 @@ def get_fernet_key() -> bytes:
             # Handle base64-encoded keys
             try:
                 return base64.b64decode(key)
-            except Exception:
+            except Exception:  # noqa: BLE001
                 # If not base64, use the string directly (Fernet will encode it)
                 return key.encode()
         return key
@@ -57,7 +57,7 @@ def encrypt_key(plain_key: str) -> str:
         encrypted_bytes = fernet.encrypt(plain_key.encode("utf-8"))
         return encrypted_bytes.decode("utf-8")
     except Exception as e:
-        raise ValueError(f"Failed to encrypt key: {str(e)}") from e
+        raise ValueError(f"Failed to encrypt key: {e!s}") from e
 
 
 def decrypt_key(encrypted_key: str) -> str:
@@ -83,7 +83,7 @@ def decrypt_key(encrypted_key: str) -> str:
     except InvalidToken:
         raise ValueError("Failed to decrypt key: Invalid or tampered token")
     except Exception as e:
-        raise ValueError(f"Failed to decrypt key: {str(e)}") from e
+        raise ValueError(f"Failed to decrypt key: {e!s}") from e
 
 
 def generate_fernet_key() -> str:
@@ -120,5 +120,5 @@ def is_encrypted(key: str) -> bool:
         decoded = base64.b64decode(key, validate=True)
         # Fernet tokens have a minimum length (version + timestamp + ciphertext + signature)
         return len(decoded) >= 48
-    except Exception:
+    except Exception:  # noqa: BLE001
         return False

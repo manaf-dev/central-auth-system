@@ -4,28 +4,32 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
+    dependencies = [("users", "0007_alter_userroleassignment_unique_together_and_more")]  # noqa: RUF012
 
-    dependencies = [
-        ('users', '0007_alter_userroleassignment_unique_together_and_more'),
-    ]
-
-    operations = [
+    operations = [  # noqa: RUF012
         migrations.RemoveField(
-            model_name='useraccount',
-            name='global_id',
+            model_name="useraccount",
+            name="global_id",
         ),
         migrations.RemoveField(
-            model_name='useraccount',
-            name='last_created',
+            model_name="useraccount",
+            name="last_created",
         ),
         migrations.AlterField(
-            model_name='useraccount',
-            name='last_login',
+            model_name="useraccount",
+            name="last_login",
             field=models.DateTimeField(blank=True, null=True),
         ),
         migrations.AlterField(
-            model_name='userroleassignment',
-            name='role',
-            field=models.CharField(choices=[('STANDARD_USER', 'Standard User'), ('EMPLOYEE', 'Employee'), ('SUPER_ADMIN', 'Super Administrator')], max_length=30),
+            model_name="userroleassignment",
+            name="role",
+            field=models.CharField(
+                choices=[
+                    ("STANDARD_USER", "Standard User"),
+                    ("EMPLOYEE", "Employee"),
+                    ("SUPER_ADMIN", "Super Administrator"),
+                ],
+                max_length=30,
+            ),
         ),
     ]

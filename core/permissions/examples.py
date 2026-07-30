@@ -150,7 +150,7 @@ class ExampleCRUDAccessPolicy(BaseAccessPolicy):
     - Standard users: full access to own resources only
     """
 
-    statements = [
+    statements = [  # noqa: RUF012
         # Super admins have full access
         {
             "action": "*",
@@ -189,7 +189,7 @@ class ExampleReadOnlyAccessPolicy(BaseAccessPolicy):
     - Only super admins can create/update/delete
     """
 
-    statements = [
+    statements = [  # noqa: RUF012
         # Anyone can read
         {
             "action": ["list", "retrieve"],

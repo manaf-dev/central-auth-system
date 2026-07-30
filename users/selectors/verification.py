@@ -10,7 +10,9 @@ from users.serializers.verification import (
 def get_password_reset_token(email: str):
     """Get a password reset token object if it exists"""
     return (
-        PasswordResetToken.objects.filter(email=email).order_by("-time_generated").first()
+        PasswordResetToken.objects.filter(email=email)
+        .order_by("-time_generated")
+        .first()
     )
 
 
@@ -25,7 +27,11 @@ def get_password_reset_token_info(
 
 def get_verification_token(email: str):
     """Get an email verification token 'otp' object if it exists"""
-    return VerificationToken.objects.filter(email=email).order_by("-time_generated").first()
+    return (
+        VerificationToken.objects.filter(email=email)
+        .order_by("-time_generated")
+        .first()
+    )
 
 
 def get_verification_token_info(

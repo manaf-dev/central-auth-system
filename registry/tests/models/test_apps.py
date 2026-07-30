@@ -1,19 +1,19 @@
 import uuid
-from django.test import TestCase
+
 from django.contrib.auth import get_user_model
-from django.utils import timezone
+from django.test import TestCase
+
 from registry.models.apps import (
+    USER_APPLICATION_STATUS,
     Application,
     ApplicationStatus,
     UserApplication,
-    USER_APPLICATION_STATUS,
 )
-import uuid
+
 UserAccount = get_user_model()
 
 
 class ApplicationModelTest(TestCase):
-
     def setUp(self):
         self.application = Application.objects.create(
             app_name="Test App",
@@ -29,15 +29,11 @@ class ApplicationModelTest(TestCase):
         """Application fields store correct values"""
         self.assertEqual(self.application.app_name, "Test App")
         self.assertIsNotNone(self.application.client_id)
-        self.assertEqual(
-            self.application.status, ApplicationStatus.PENDING_APPROVAL
-        )
+        self.assertEqual(self.application.status, ApplicationStatus.PENDING_APPROVAL)
 
     def test_default_application_status(self):
         """Default application status is PENDING_APPROVAL"""
-        self.assertEqual(
-            self.application.status, ApplicationStatus.PENDING_APPROVAL
-        )
+        self.assertEqual(self.application.status, ApplicationStatus.PENDING_APPROVAL)
 
     def test_application_ordering(self):
         """Applications are ordered by created_at descending"""
@@ -66,7 +62,6 @@ class ApplicationModelTest(TestCase):
 
 
 class UserApplicationModelTest(TestCase):
-
     def setUp(self):
         self.user = UserAccount.objects.create_user(
             email="appuser@example.com",
@@ -94,9 +89,7 @@ class UserApplicationModelTest(TestCase):
         """UserApplication fields store correct values"""
         self.assertEqual(self.user_application.user, self.user)
         self.assertEqual(self.user_application.application, self.application)
-        self.assertEqual(
-            self.user_application.status, USER_APPLICATION_STATUS.ACTIVE
-        )
+        self.assertEqual(self.user_application.status, USER_APPLICATION_STATUS.ACTIVE)
 
     def test_string_representation(self):
         """__str__ returns correct value"""
@@ -105,7 +98,6 @@ class UserApplicationModelTest(TestCase):
 
 
 class ApplicationAdditionalTests(TestCase):
-
     def setUp(self):
         self.application = Application.objects.create(
             app_name="Secure App",
@@ -128,7 +120,6 @@ class ApplicationAdditionalTests(TestCase):
 
 
 class UserApplicationAdditionalTests(TestCase):
-
     def setUp(self):
         self.user = UserAccount.objects.create_user(
             email="ua@example.com",
@@ -150,7 +141,7 @@ class UserApplicationAdditionalTests(TestCase):
             application=self.application,
         )
 
-        with self.assertRaises(Exception):
+        with self.assertRaises(Exception):  # noqa: B017
             UserApplication.objects.create(
                 user=self.user,
                 application=self.application,
@@ -170,7 +161,7 @@ class UserApplicationAdditionalTests(TestCase):
 
     def test_user_application_cascade_delete_user(self):
         """Deleting user deletes related UserApplication"""
-        ua = UserApplication.objects.create(
+        UserApplication.objects.create(
             user=self.user,
             application=self.application,
         )
@@ -179,7 +170,7 @@ class UserApplicationAdditionalTests(TestCase):
 
     def test_user_application_cascade_delete_application(self):
         """Deleting application deletes related UserApplication"""
-        ua = UserApplication.objects.create(
+        UserApplication.objects.create(
             user=self.user,
             application=self.application,
         )

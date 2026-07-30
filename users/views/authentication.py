@@ -44,9 +44,9 @@ logger = logging.getLogger(__name__)
 
 
 class AuthenticationViewset(viewsets.ViewSet):
-    authentication_classes = [ApplicationTokenAuthentication]
-    permission_classes = [IsAuthenticatedApplication]
-    throttle_classes = [UserAuthRateThrottle]
+    authentication_classes = [ApplicationTokenAuthentication]  # noqa: RUF012
+    permission_classes = [IsAuthenticatedApplication]  # noqa: RUF012
+    throttle_classes = [UserAuthRateThrottle]  # noqa: RUF012
 
     @user_signup_schema
     def signup(self, request):
@@ -197,7 +197,7 @@ class AuthenticationViewset(viewsets.ViewSet):
         if not is_valid:
             raise ValidationException(errors)
 
-        user, token = create_password_reset_token(request.data["email"])
+        _user, token = create_password_reset_token(request.data["email"])
 
         context = {
             "detail": "If this email exists, you will receive a password reset link",
@@ -215,7 +215,7 @@ class AuthenticationViewset(viewsets.ViewSet):
         if not is_valid:
             raise ValidationException(errors)
 
-        user = reset_password(
+        reset_password(
             request.data["email"], request.data["otp"], request.data["new_password"]
         )
 
@@ -224,7 +224,7 @@ class AuthenticationViewset(viewsets.ViewSet):
 
 
 class EmployeeAuthenticationViewset(viewsets.ViewSet):
-    throttle_classes = [UserAuthRateThrottle]
+    throttle_classes = [UserAuthRateThrottle]  # noqa: RUF012
 
     @user_employee_signup_schema
     def signup_employee(self, request):

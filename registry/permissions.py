@@ -28,7 +28,4 @@ class IsAuthenticatedApplication(BasePermission):
         if not application:
             return False
 
-        if application.status != ApplicationStatus.ACTIVE:
-            return False
-
-        return True
+        return application.status == ApplicationStatus.ACTIVE

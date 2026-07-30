@@ -1,12 +1,13 @@
 from unittest.mock import patch
+
 from django.test import TestCase
-from users.models.accounts import UserAccount, UserRole, UserRoleAssignment
-from users.services.accounts import create_user_account, add_role_to_user
+
 from core.utils.exceptions import UnprocessableEntityException
+from users.models.accounts import UserAccount, UserRole, UserRoleAssignment
+from users.services.accounts import add_role_to_user, create_user_account
 
 
 class UserAccountServiceTests(TestCase):
-
     def setUp(self):
         self.email = "newuser@example.com"
         self.password = "password123"
@@ -15,12 +16,12 @@ class UserAccountServiceTests(TestCase):
     # add_role_to_user
     # -------------------------------
     def test_add_role_to_user_assigns_role(self):
-        user = UserAccount.objects.create_user(
-            email=self.email, password=self.password
-        )
+        user = UserAccount.objects.create_user(email=self.email, password=self.password)
 
         user = add_role_to_user(user, UserRole.STANDARD_USER)
-        assignment = UserRoleAssignment.objects.get(user=user, role=UserRole.STANDARD_USER)
+        assignment = UserRoleAssignment.objects.get(
+            user=user, role=UserRole.STANDARD_USER
+        )
         self.assertEqual(assignment.role, UserRole.STANDARD_USER)
 
     # -------------------------------
@@ -28,7 +29,9 @@ class UserAccountServiceTests(TestCase):
     # -------------------------------
     @patch("users.services.accounts.create_verification_token")
     @patch("users.services.accounts.generate_otp")
-    def test_create_user_account_success_standard_user(self, mock_generate_otp, mock_create_token):
+    def test_create_user_account_success_standard_user(
+        self, mock_generate_otp, mock_create_token
+    ):
         mock_generate_otp.return_value = "123456"
         mock_create_token.return_value = True
 
@@ -49,7 +52,9 @@ class UserAccountServiceTests(TestCase):
 
     @patch("users.services.accounts.create_verification_token")
     @patch("users.services.accounts.generate_otp")
-    def test_create_user_account_success_staff_user(self, mock_generate_otp, mock_create_token):
+    def test_create_user_account_success_staff_user(
+        self, mock_generate_otp, mock_create_token
+    ):
         mock_generate_otp.return_value = "654321"
         mock_create_token.return_value = True
 
@@ -71,7 +76,9 @@ class UserAccountServiceTests(TestCase):
 
     @patch("users.services.accounts.create_verification_token")
     @patch("users.services.accounts.generate_otp")
-    def test_create_user_account_token_creation_failure(self, mock_generate_otp, mock_create_token):
+    def test_create_user_account_token_creation_failure(
+        self, mock_generate_otp, mock_create_token
+    ):
         mock_generate_otp.return_value = "000000"
         mock_create_token.return_value = False  # Simulate failure
 
@@ -87,7 +94,9 @@ class UserAccountServiceTests(TestCase):
 
     @patch("users.services.accounts.create_verification_token")
     @patch("users.services.accounts.generate_otp")
-    def test_create_user_account_exception_handling(self, mock_generate_otp, mock_create_token):
+    def test_create_user_account_exception_handling(
+        self, mock_generate_otp, mock_create_token
+    ):
         mock_generate_otp.side_effect = Exception("Unexpected error")
         mock_create_token.return_value = True
 

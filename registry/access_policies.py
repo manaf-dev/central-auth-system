@@ -19,7 +19,7 @@ class ApplicationAccessPolicy(BaseAccessPolicy):
     - Delete application: Owner or Super Admins
     """
 
-    statements = [
+    statements = [  # noqa: RUF012
         # Super admins have full access
         {
             "action": "*",

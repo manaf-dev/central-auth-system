@@ -1,5 +1,7 @@
 import datetime
-from django.test import TestCase, RequestFactory
+
+from django.test import RequestFactory, TestCase
+
 from users.models.verification import PasswordResetToken, VerificationToken
 from users.selectors.verification import (
     get_password_reset_token,
@@ -8,8 +10,8 @@ from users.selectors.verification import (
     get_verification_token_info,
 )
 
-class VerificationSelectorsTest(TestCase):
 
+class VerificationSelectorsTest(TestCase):
     def setUp(self):
         self.factory = RequestFactory()
 
@@ -51,7 +53,9 @@ class VerificationSelectorsTest(TestCase):
 
     def test_get_verification_token_info_many(self):
         request = self.factory.get("/fake-url/")
-        data = get_verification_token_info([self.verification_token], request, many=True)
+        data = get_verification_token_info(
+            [self.verification_token], request, many=True
+        )
 
         self.assertIsInstance(data, list)
         self.assertEqual(len(data), 1)
@@ -81,7 +85,9 @@ class VerificationSelectorsTest(TestCase):
 
     def test_get_password_reset_token_info_many(self):
         request = self.factory.get("/fake-url/")
-        data = get_password_reset_token_info([self.password_reset_token], request, many=True)
+        data = get_password_reset_token_info(
+            [self.password_reset_token], request, many=True
+        )
 
         self.assertIsInstance(data, list)
         self.assertEqual(len(data), 1)

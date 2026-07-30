@@ -1,11 +1,10 @@
 from django.test import TestCase
+
 from users.models.accounts import UserAccount
 from users.serializers.accounts import UserAccountSerializer
-import uuid
 
 
 class UserAccountSerializerTests(TestCase):
-
     def setUp(self):
         self.user = UserAccount.objects.create_user(
             email="user@example.com",

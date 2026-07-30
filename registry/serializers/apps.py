@@ -6,19 +6,8 @@ from registry.models.apps import Application
 class ApplicationSerializer(serializers.ModelSerializer):
     class Meta:
         model = Application
-        fields = [
-            "name",
-            "client_id",
-            "status",
-            "created_at",
-            "updated_at",
-        ]
-        read_only_fields = [
-            "client_id",
-            "status",
-            "created_at",
-            "updated_at",
-        ]
+        fields = ["name", "client_id", "status", "created_at", "updated_at"]  # noqa: RUF012
+        read_only_fields = ["client_id", "status", "created_at", "updated_at"]  # noqa: RUF012
 
     def validate_name(self, value):
         if Application.objects.filter(name=value).exists():

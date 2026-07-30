@@ -32,7 +32,7 @@ class AccessToken(models.Model):
     )
 
     class Meta:
-        ordering = ["-created_at"]
+        ordering = ["-created_at"]  # noqa: RUF012
 
     def __str__(self):
         return f"Access token for {self.application.name}"
@@ -95,9 +95,8 @@ class RefreshToken(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     last_used = models.DateTimeField(null=True, blank=True)
 
-
     class Meta:
-        ordering = ["-created_at"]
+        ordering = ["-created_at"]  # noqa: RUF012
 
     def __str__(self):
         return f"{self.application.name} - Refresh Token"

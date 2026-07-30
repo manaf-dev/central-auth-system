@@ -4,44 +4,54 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
+    dependencies = [("registry", "0006_alter_accesstoken_options_and_more")]  # noqa: RUF012
 
-    dependencies = [
-        ('registry', '0006_alter_accesstoken_options_and_more'),
-    ]
-
-    operations = [
+    operations = [  # noqa: RUF012
         migrations.RenameField(
-            model_name='application',
-            old_name='client_secret',
-            new_name='client_secret_hash',
+            model_name="application",
+            old_name="client_secret",
+            new_name="client_secret_hash",
         ),
         migrations.RenameField(
-            model_name='application',
-            old_name='app_name',
-            new_name='name',
+            model_name="application",
+            old_name="app_name",
+            new_name="name",
         ),
         migrations.RenameField(
-            model_name='userapplication',
-            old_name='created_at',
-            new_name='joined_at',
+            model_name="userapplication",
+            old_name="created_at",
+            new_name="joined_at",
         ),
         migrations.RemoveField(
-            model_name='userapplication',
-            name='updated_at',
+            model_name="userapplication",
+            name="updated_at",
         ),
         migrations.AddField(
-            model_name='userapplication',
-            name='deleted_at',
+            model_name="userapplication",
+            name="deleted_at",
             field=models.DateTimeField(blank=True, null=True),
         ),
         migrations.AlterField(
-            model_name='application',
-            name='status',
-            field=models.CharField(choices=[('ACTIVE', 'Active'), ('DISABLED', 'Disabled')], db_index=True, default='ACTIVE', max_length=20),
+            model_name="application",
+            name="status",
+            field=models.CharField(
+                choices=[("ACTIVE", "Active"), ("DISABLED", "Disabled")],
+                db_index=True,
+                default="ACTIVE",
+                max_length=20,
+            ),
         ),
         migrations.AlterField(
-            model_name='userapplication',
-            name='status',
-            field=models.CharField(choices=[('PENDING_APPROVAL', 'Pending Approval'), ('ACTIVE', 'Active'), ('DELETED', 'Deleted'), ('REVOKED', 'Revoked')], default='PENDING_APPROVAL'),
+            model_name="userapplication",
+            name="status",
+            field=models.CharField(
+                choices=[
+                    ("PENDING_APPROVAL", "Pending Approval"),
+                    ("ACTIVE", "Active"),
+                    ("DELETED", "Deleted"),
+                    ("REVOKED", "Revoked"),
+                ],
+                default="PENDING_APPROVAL",
+            ),
         ),
     ]

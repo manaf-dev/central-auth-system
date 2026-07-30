@@ -4,18 +4,17 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
+    dependencies = [("users", "0006_passwordresettoken_expiry_date")]  # noqa: RUF012
 
-    dependencies = [
-        ('users', '0006_passwordresettoken_expiry_date'),
-    ]
-
-    operations = [
+    operations = [  # noqa: RUF012
         migrations.AlterUniqueTogether(
-            name='userroleassignment',
+            name="userroleassignment",
             unique_together=set(),
         ),
         migrations.AddConstraint(
-            model_name='userroleassignment',
-            constraint=models.UniqueConstraint(fields=('user', 'role'), name='unique_user_role'),
+            model_name="userroleassignment",
+            constraint=models.UniqueConstraint(
+                fields=("user", "role"), name="unique_user_role"
+            ),
         ),
     ]

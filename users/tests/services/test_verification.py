@@ -1,5 +1,6 @@
 from datetime import timedelta
 from unittest.mock import patch
+
 from django.test import TestCase
 from django.utils import timezone
 from rest_framework.exceptions import NotAcceptable
@@ -9,18 +10,21 @@ from users.models.accounts import UserAccount
 from users.models.verification import PasswordResetToken, VerificationToken
 from users.services.verification import (
     create_password_reset_token,
+    create_verification_token,
     reset_password,
     update_password_reset_token,
-    create_verification_token,
     update_verification_token,
     verify_email_token,
 )
 
-class VerificationServicesTest(TestCase):
 
+class VerificationServicesTest(TestCase):
     def setUp(self):
         self.user = UserAccount.objects.create_user(
-            email="user@example.com", password="oldpassword", first_name="John", last_name="Doe"
+            email="user@example.com",
+            password="oldpassword",
+            first_name="John",
+            last_name="Doe",
         )
 
         self.verification_token = VerificationToken.objects.create(
@@ -63,7 +67,9 @@ class VerificationServicesTest(TestCase):
         user = reset_password(self.user.email, "654321", new_password)
         self.assertTrue(user.check_password(new_password))
         # token should be deleted
-        self.assertFalse(PasswordResetToken.objects.filter(email=self.user.email).exists())
+        self.assertFalse(
+            PasswordResetToken.objects.filter(email=self.user.email).exists()
+        )
 
     def test_reset_password_wrong_otp(self):
         with self.assertRaises(NotAcceptable) as context:

@@ -1,17 +1,17 @@
+from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.utils import timezone
-from django.contrib.auth import get_user_model
+
 from users.models.accounts import (
     UserRole,
-    UserStatus,
     UserRoleAssignment,
+    UserStatus,
 )
 
 UserAccount = get_user_model()
 
 
 class UserAccountModelTest(TestCase):
-
     def setUp(self):
         self.user = UserAccount.objects.create_user(
             email="user@example.com",
@@ -55,7 +55,6 @@ class UserAccountModelTest(TestCase):
 
 
 class UserAccountManagerTest(TestCase):
-
     def test_create_user_without_email_raises_error(self):
         """Creating user without email raises ValueError"""
         with self.assertRaises(ValueError):
@@ -83,7 +82,6 @@ class UserAccountManagerTest(TestCase):
 
 
 class UserRoleAssignmentModelTest(TestCase):
-
     def setUp(self):
         self.user = UserAccount.objects.create_user(
             email="roleuser@example.com",
@@ -114,7 +112,6 @@ class UserRoleAssignmentModelTest(TestCase):
 
 
 class UserAccountAdditionalTests(TestCase):
-
     def setUp(self):
         self.user = UserAccount.objects.create_user(
             email="employee@example.com",
@@ -143,7 +140,7 @@ class UserAccountAdditionalTests(TestCase):
             role=UserRole.EMPLOYEE,
         )
 
-        with self.assertRaises(Exception):
+        with self.assertRaises(Exception):  # noqa: B017
             UserRoleAssignment.objects.create(
                 user=self.user,
                 role=UserRole.EMPLOYEE,

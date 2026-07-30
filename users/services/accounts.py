@@ -30,7 +30,7 @@ def create_user_account(email: str, password: str, **kwargs):
         else:
             user = add_role_to_user(user, UserRole.STANDARD_USER)
 
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001
         logger.error("User account creation failed for email %s: %s", email, e)
         context = {"detail": "Account creation failed"}
         raise UnprocessableEntityException(context)
@@ -60,9 +60,7 @@ def authenticate_user(email: str, password: str):
         raise AuthenticationFailed(context)
 
     if not user.check_password(password):
-        logger.warning(
-            "Authentication failed for email %s: Invalid password", email
-        )
+        logger.warning("Authentication failed for email %s: Invalid password", email)
         context = {
             "detail": "invalid_credentials",
         }
@@ -73,7 +71,7 @@ def authenticate_user(email: str, password: str):
 
 
 def create_account(data: dict):
-    """ """
+    """Create a new user account and return the serialized data"""
     serializer = UserAccountSerializer(data=data)
     if serializer.is_valid():
         serializer.save()

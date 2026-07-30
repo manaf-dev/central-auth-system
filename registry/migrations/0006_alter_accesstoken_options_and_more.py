@@ -4,18 +4,17 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
-    dependencies = [
-        ('registry', '0005_rename_client_secret_hash_application_client_secret'),
+    dependencies = [  # noqa: RUF012
+        ("registry", "0005_rename_client_secret_hash_application_client_secret")
     ]
 
-    operations = [
+    operations = [  # noqa: RUF012
         migrations.AlterModelOptions(
-            name='accesstoken',
-            options={'ordering': ['-created_at']},
+            name="accesstoken",
+            options={"ordering": ["-created_at"]},
         ),
         migrations.RemoveField(
-            model_name='refreshtoken',
-            name='token_family',
+            model_name="refreshtoken",
+            name="token_family",
         ),
     ]

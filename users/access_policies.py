@@ -5,7 +5,6 @@ This module defines permission policies for user management endpoints.
 """
 
 from core.permissions.base import BaseAccessPolicy
-from users.models.accounts import UserRole
 
 
 class UserAccessPolicy(BaseAccessPolicy):
@@ -20,7 +19,7 @@ class UserAccessPolicy(BaseAccessPolicy):
     - Delete user: Super Admins only
     """
 
-    statements = [
+    statements = [  # noqa: RUF012
         # Allow super admins full access
         {
             "action": "*",
@@ -58,7 +57,7 @@ class UserRoleAssignmentAccessPolicy(BaseAccessPolicy):
     Only Super Admins can assign or remove roles.
     """
 
-    statements = [
+    statements = [  # noqa: RUF012
         {
             "action": "*",
             "principal": "authenticated",
@@ -76,7 +75,7 @@ class UserProfileAccessPolicy(BaseAccessPolicy):
     Super Admins can access any profile.
     """
 
-    statements = [
+    statements = [  # noqa: RUF012
         # Super admins have full access
         {
             "action": "*",

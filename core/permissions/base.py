@@ -19,8 +19,12 @@ class BaseAccessPolicy(AccessPolicy):
     """
 
     # Define role hierarchy (higher roles include permissions of lower roles)
-    ROLE_HIERARCHY = {
-        UserRole.SUPER_ADMIN: [UserRole.SUPER_ADMIN, UserRole.EMPLOYEE, UserRole.STANDARD_USER],
+    ROLE_HIERARCHY = {  # noqa: RUF012
+        UserRole.SUPER_ADMIN: [
+            UserRole.SUPER_ADMIN,
+            UserRole.EMPLOYEE,
+            UserRole.STANDARD_USER,
+        ],
         UserRole.EMPLOYEE: [UserRole.EMPLOYEE, UserRole.STANDARD_USER],
         UserRole.STANDARD_USER: [UserRole.STANDARD_USER],
     }
@@ -81,12 +85,12 @@ class BaseAccessPolicy(AccessPolicy):
         if not request.user or not request.user.is_authenticated:
             return False
 
-        obj = view.get_object() if hasattr(view, 'get_object') else None
+        obj = view.get_object() if hasattr(view, "get_object") else None
         if obj is None:
             return False
 
         # Check common owner field names
-        owner_fields = ['user', 'owner', 'created_by', 'user_id']
+        owner_fields = ["user", "owner", "created_by", "user_id"]
         for field in owner_fields:
             if hasattr(obj, field):
                 owner = getattr(obj, field)
@@ -105,7 +109,7 @@ class BaseAccessPolicy(AccessPolicy):
         if not request.user or not request.user.is_authenticated:
             return False
 
-        obj = view.get_object() if hasattr(view, 'get_object') else None
+        obj = view.get_object() if hasattr(view, "get_object") else None
         if obj is None:
             return False
 
@@ -129,7 +133,7 @@ class BaseAccessPolicy(AccessPolicy):
             return False
 
         # Check various URL parameter names
-        user_identifiers = ['user_id', 'pk', 'id']
+        user_identifiers = ["user_id", "pk", "id"]
         for identifier in user_identifiers:
             if identifier in view.kwargs:
                 target_id = view.kwargs[identifier]

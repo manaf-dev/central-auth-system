@@ -22,4 +22,4 @@ class RefreshToken(models.Model):
     last_used_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
-        ordering = ["-issued_at"]
+        ordering = ["-issued_at"]  # noqa: RUF012

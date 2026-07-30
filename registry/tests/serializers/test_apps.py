@@ -7,7 +7,6 @@ from registry.serializers.apps import ApplicationSerializer
 
 
 class ApplicationSerializerTests(TestCase):
-
     def setUp(self):
         self.app = Application.objects.create(
             app_name="Existing App",
@@ -31,9 +30,8 @@ class ApplicationSerializerTests(TestCase):
         self.assertIn("app_name", serializer.errors)
         self.assertEqual(
             str(serializer.errors["app_name"][0]),
-            "application with this app name already exists."
+            "application with this app name already exists.",
         )
-
 
     # -------------------------------
     # ApplicationSerializer (create_response)

@@ -18,7 +18,7 @@ def _is_password_hash(value: str) -> bool:
     try:
         identify_hasher(value)
         return True
-    except Exception:
+    except Exception:  # noqa: BLE001
         return False
 
 

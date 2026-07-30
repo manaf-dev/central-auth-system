@@ -1,18 +1,18 @@
 import uuid
-from django.test import TestCase, RequestFactory
-from django.core.exceptions import ValidationError
+
+from django.test import RequestFactory, TestCase
+
 from users.models.accounts import UserAccount
 from users.selectors.accounts import (
-    get_users,
-    get_user_by_id,
     get_user_by_email,
     get_user_by_global_id,
+    get_user_by_id,
     get_user_info,
+    get_users,
 )
-from users.serializers.accounts import UserAccountSerializer
+
 
 class UserSelectorsTest(TestCase):
-
     def setUp(self):
         self.factory = RequestFactory()
 
