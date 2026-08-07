@@ -198,3 +198,18 @@ celery -A pkig beat -l info
 Or run both together:
 
 celery -A pkig worker -B -l info
+
+
+
+---
+## FORMATTING THE CODE WITH RUFF
+Before every push, you must run:
+```bash
+ruff format --check
+```
+
+then run:
+```bash
+ruff check
+```
+>This is very important as it is required for the CI tests when submitting a PR
