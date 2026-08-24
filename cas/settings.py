@@ -135,6 +135,7 @@ TEMPLATES = [
 WSGI_APPLICATION = "cas.wsgi.application"
 
 AUTH_USER_MODEL = "users.UserAccount"
+
 # Database
 # https://docs.djangoproject.com/en/6.0/ref/settings/#databases
 
@@ -309,3 +310,6 @@ LOGGING = {
         },
     },
 }
+
+
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
