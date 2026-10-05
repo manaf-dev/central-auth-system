@@ -52,7 +52,6 @@ class DocumentationEmailUtils(CoreEmailUtils):
 
 
 class AuthenticationEmailUtils(CoreEmailUtils):
-
     def email_verification(self, user: UserAccount, otp: int):
         """
         Send email verification code to user

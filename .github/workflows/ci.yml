@@ -1,0 +1,116 @@
+name: CAS Backend CI
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.14"
+
+jobs:
+  lint:
+    name: Ruff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install Ruff
+        run: python -m pip install ruff
+
+      - name: Ruff format check
+        run: ruff format --check .
+
+      - name: Ruff lint
+        run: ruff check --output-format=github .
+
+  test:
+    name: Django checks and tests
+    runs-on: ubuntu-latest
+    needs: lint
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: cas
+          POSTGRES_PASSWORD: cas
+          POSTGRES_DB: cas
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cas -d cas"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      SECRET_KEY: ci-only-insecure-secret-key-not-for-production
+      DEBUG: "False"
+      ALLOWED_HOSTS: localhost,127.0.0.1
+
+      DBNAME: cas
+      DBUSER: cas
+      DBPASS: cas
+      DBHOST: localhost
+      DBPORT: "5432"
+
+      EMAIL_HOST_USER: ci@example.com
+      EMAIL_HOST_PASSWORD: ci-password
+      EMAIL_PORT: "587"
+      EMAIL_USE_TLS: "True"
+      EMAIL_USE_SSL: "False"
+      DEFAULT_FROM_EMAIL: Veryfy CAS CI
+      SERVER_EMAIL: ci@example.com
+      BREVO_API_KEY: ci-dummy-brevo-key
+
+      CAS_ISSUER: http://localhost:8000
+      CAS_ACTIVE_KID: ci-key-1
+      CAS_ACCESS_TOKEN_TTL_SECONDS: "900"
+      CAS_APP_TOKEN_TTL_SECONDS: "3600"
+      CAS_REFRESH_TOKEN_TTL_DAYS: "7"
+
+      CAS_CLIENT_TOKEN_RATE: 30/min
+      CAS_USER_AUTH_RATE: 20/min
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Generate CI-only signing and encryption keys
+        run: |
+          # settings.py reads these from BASE_DIR (the folder with manage.py)
+          openssl genrsa -out private_key.pem 2048
+          openssl rsa -in private_key.pem -pubout -out public_key.pem
+          # A valid Fernet key is 32 random bytes, url-safe base64 encoded
+          key=$(python -c "import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())")
+          echo "::add-mask::$key"
+          echo "APPLICATION_SECRET_KEY=$key" >> "$GITHUB_ENV"
+
+      - name: Django system checks
+        run: python manage.py check --fail-level WARNING
+
+      - name: Check for missing migrations
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Run tests
+        run: python manage.py test --verbosity 2

@@ -4,21 +4,26 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
+    dependencies = [("users", "0001_initial")]  # noqa: RUF012
 
-    dependencies = [
-        ('users', '0001_initial'),
-    ]
-
-    operations = [
+    operations = [  # noqa: RUF012
         migrations.CreateModel(
-            name='VerificationToken',
+            name="VerificationToken",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('email', models.EmailField(max_length=254)),
-                ('otp', models.CharField(max_length=20)),
-                ('time_generated', models.DateTimeField()),
-                ('verified', models.BooleanField(default=False)),
-                ('last_modified', models.DateTimeField(auto_now=True)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("email", models.EmailField(max_length=254)),
+                ("otp", models.CharField(max_length=20)),
+                ("time_generated", models.DateTimeField()),
+                ("verified", models.BooleanField(default=False)),
+                ("last_modified", models.DateTimeField(auto_now=True)),
             ],
         ),
     ]

@@ -1,19 +1,24 @@
 from django.test import TestCase
-from rest_framework.test import APIRequestFactory
 from rest_framework.exceptions import NotAcceptable
+from rest_framework.test import APIRequestFactory
+
 from users.models.accounts import UserAccount
 from users.views.accounts import UserViewset
 
-class UserViewsetTests(TestCase):
 
+class UserViewsetTests(TestCase):
     def setUp(self):
         self.factory = APIRequestFactory()
-        self.view = UserViewset.as_view({
-            'get': 'list_users',
-        })
+        self.view = UserViewset.as_view(
+            {
+                "get": "list_users",
+            }
+        )
         self.user = UserAccount.objects.create_user(
-            email="user@example.com", password="password123",
-            first_name="John", last_name="Doe"
+            email="user@example.com",
+            password="password123",
+            first_name="John",
+            last_name="Doe",
         )
         self.viewset = UserViewset()
 

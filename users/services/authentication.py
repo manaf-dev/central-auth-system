@@ -93,10 +93,14 @@ def signup_user_for_app(*, app_client_id: str, email: str, password: str, **prof
 
 @transaction.atomic
 def activate_user_membership_for_app(*, user_id, app_client_id: str) -> None:
-    rel = UserApplication.objects.select_for_update().filter(
-        user_id=user_id,
-        application__client_id=app_client_id,
-    ).first()
+    rel = (
+        UserApplication.objects.select_for_update()
+        .filter(
+            user_id=user_id,
+            application__client_id=app_client_id,
+        )
+        .first()
+    )
     if not rel:
         return
 

@@ -127,13 +127,11 @@ def update_verification_token(data: dict, token_object: VerificationToken):
     return None, serializer.errors
 
 
-def verify_email_token(email: str, otp: str = None):
+def verify_email_token(email: str, otp: str | None = None):
     """Common token verification logic"""
     token = get_verification_token(email)
     if not token:
-        logger.warning(
-            "Email verification failed for email %s: No token found", email
-        )
+        logger.warning("Email verification failed for email %s: No token found", email)
         context = {"detail": "Request a new verification token"}
         raise NotAcceptable(context)
 

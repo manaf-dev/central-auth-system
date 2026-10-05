@@ -1,13 +1,15 @@
 import datetime
+
 from django.test import TestCase
+
 from users.models.verification import PasswordResetToken, VerificationToken
 from users.serializers.verification import (
     PasswordResetTokenSerializer,
     VerificationTokenSerializer,
 )
 
-class VerificationSerializersTest(TestCase):
 
+class VerificationSerializersTest(TestCase):
     def setUp(self):
         self.verification_token = VerificationToken.objects.create(
             email="verify@example.com",
@@ -69,7 +71,9 @@ class VerificationSerializersTest(TestCase):
         self.assertEqual(data["otp"], self.password_reset_token.otp)
 
     def test_password_reset_token_serializer_many(self):
-        serializer = PasswordResetTokenSerializer([self.password_reset_token], many=True)
+        serializer = PasswordResetTokenSerializer(
+            [self.password_reset_token], many=True
+        )
         data = serializer.data
         self.assertIsInstance(data, list)
         self.assertEqual(len(data), 1)

@@ -4,15 +4,12 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
+    dependencies = [("users", "0005_verificationtoken_expiry_date")]  # noqa: RUF012
 
-    dependencies = [
-        ('users', '0005_verificationtoken_expiry_date'),
-    ]
-
-    operations = [
+    operations = [  # noqa: RUF012
         migrations.AddField(
-            model_name='passwordresettoken',
-            name='expiry_date',
+            model_name="passwordresettoken",
+            name="expiry_date",
             field=models.DateTimeField(null=True),
         ),
     ]

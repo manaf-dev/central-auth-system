@@ -28,6 +28,7 @@ def get_user_by_email(email: str) -> UserAccount | None:
     else:
         return user
 
+
 def get_user_by_global_id(global_id: str) -> UserAccount | None:
     """Retrieves user account object by global_id"""
     try:

@@ -20,8 +20,9 @@ from registry.services.apps import create_application, delete_application
 
 logger = logging.getLogger(__name__)
 
+
 class ApplicationViewSet(viewsets.ViewSet):
-    permission_classes = [ApplicationAccessPolicy]
+    permission_classes = [ApplicationAccessPolicy]  # noqa: RUF012
 
     @list_applications_schema
     def list(self, request):

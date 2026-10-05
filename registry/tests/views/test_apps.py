@@ -10,8 +10,8 @@ from registry.views.apps import ApplicationViewSet
 
 User = get_user_model()
 
-class ApplicationViewSetTests(APITestCase):
 
+class ApplicationViewSetTests(APITestCase):
     def setUp(self):
         self.factory = APIRequestFactory()
         self.user = User.objects.create_user(
@@ -90,16 +90,13 @@ class ApplicationViewSetTests(APITestCase):
     def test_destroy_application_success(self, mock_delete_application):
         mock_delete_application.return_value = True
 
-        request = self.factory.delete(
-            f"/applications/{self.application.client_id}/"
-        )
+        request = self.factory.delete(f"/applications/{self.application.client_id}/")
         force_authenticate(request, user=self.user)
 
         view = ApplicationViewSet.as_view({"delete": "destroy"})
         response = view(request, client_id=self.application.client_id)
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
-
 
     @patch("registry.views.apps.delete_application")
     def test_destroy_application_not_found(self, mock_delete_application):

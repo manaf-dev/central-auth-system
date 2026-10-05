@@ -54,7 +54,9 @@ class UserAccountManager(BaseUserManager):
 class UserAccount(AbstractBaseUser):
     """This is the user account for cas system."""
 
-    id = models.UUIDField(editable=False, unique=True, primary_key=True, default=uuid.uuid4)
+    id = models.UUIDField(
+        editable=False, unique=True, primary_key=True, default=uuid.uuid4
+    )
 
     email = models.EmailField(unique=True)
     first_name = models.CharField(max_length=50)
@@ -119,10 +121,6 @@ class UserRoleAssignment(models.Model):
     assigned_by = models.UUIDField(null=True, blank=True)
 
     class Meta:
-        constraints = [
-            models.UniqueConstraint(
-                fields=["user", "role"],
-                name="unique_user_role",
-            )
+        constraints = [  # noqa: RUF012
+            models.UniqueConstraint(fields=["user", "role"], name="unique_user_role")
         ]
-

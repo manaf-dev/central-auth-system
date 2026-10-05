@@ -37,12 +37,10 @@ class Application(models.Model):
     created_by = models.UUIDField()
 
     class Meta:
-        ordering = ["-created_at"]
+        ordering = ["-created_at"]  # noqa: RUF012
 
     def __str__(self):
         return self.name
-
-
 
 
 class UserApplication(models.Model):
@@ -65,9 +63,8 @@ class UserApplication(models.Model):
         return f"{self.user.email} - {self.application.name}"
 
     class Meta:
-        constraints = [
+        constraints = [  # noqa: RUF012
             models.UniqueConstraint(
-                fields=["user", "application"],
-                name="unique_user_application",
+                fields=["user", "application"], name="unique_user_application"
             )
         ]

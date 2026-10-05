@@ -1,19 +1,18 @@
 import uuid
 
-from django.test import TestCase, RequestFactory
+from django.test import RequestFactory, TestCase
 
 from registry.models.apps import Application, ApplicationStatus
 from registry.selectors.apps import (
-    get_application_by_id,
     get_application_by_client_id,
+    get_application_by_id,
     get_application_by_name,
-    list_applications,
     get_application_info,
+    list_applications,
 )
 
 
 class ApplicationSelectorsTest(TestCase):
-
     def setUp(self):
         self.factory = RequestFactory()
 

@@ -4,15 +4,12 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
+    dependencies = [("registry", "0004_accesstoken_refreshtoken_and_more")]  # noqa: RUF012
 
-    dependencies = [
-        ('registry', '0004_accesstoken_refreshtoken_and_more'),
-    ]
-
-    operations = [
+    operations = [  # noqa: RUF012
         migrations.RenameField(
-            model_name='application',
-            old_name='client_secret_hash',
-            new_name='client_secret',
+            model_name="application",
+            old_name="client_secret_hash",
+            new_name="client_secret",
         ),
     ]

@@ -1,22 +1,23 @@
-from django.utils import timezone
-from users.models.verification import VerificationToken, PasswordResetToken
 from django.test import TestCase
+from django.utils import timezone
+
+from users.models.verification import PasswordResetToken, VerificationToken
+
 
 class VerificationTokenAdditionalTests(TestCase):
-
     def setUp(self):
         self.valid_token = VerificationToken.objects.create(
             email="valid@example.com",
             otp="111111",
             time_generated=timezone.now(),
-            expiry_date=timezone.now() + timezone.timedelta(minutes=5)
+            expiry_date=timezone.now() + timezone.timedelta(minutes=5),
         )
 
         self.expired_token = VerificationToken.objects.create(
             email="expired@example.com",
             otp="222222",
             time_generated=timezone.now() - timezone.timedelta(minutes=10),
-            expiry_date=timezone.now() - timezone.timedelta(minutes=5)
+            expiry_date=timezone.now() - timezone.timedelta(minutes=5),
         )
 
     def test_token_is_not_expired(self):
@@ -45,20 +46,19 @@ class VerificationTokenAdditionalTests(TestCase):
 
 
 class PasswordResetTokenAdditionalTests(TestCase):
-
     def setUp(self):
         self.valid_token = PasswordResetToken.objects.create(
             email="reset_valid@example.com",
             otp="333333",
             time_generated=timezone.now(),
-            expiry_date=timezone.now() + timezone.timedelta(minutes=10)
+            expiry_date=timezone.now() + timezone.timedelta(minutes=10),
         )
 
         self.expired_token = PasswordResetToken.objects.create(
             email="reset_expired@example.com",
             otp="444444",
             time_generated=timezone.now() - timezone.timedelta(minutes=20),
-            expiry_date=timezone.now() - timezone.timedelta(minutes=1)
+            expiry_date=timezone.now() - timezone.timedelta(minutes=1),
         )
 
     def test_password_reset_token_is_not_expired(self):
@@ -75,7 +75,7 @@ class PasswordResetTokenAdditionalTests(TestCase):
             email="reset_valid@example.com",
             otp="555555",
             time_generated=timezone.now(),
-            expiry_date=timezone.now() + timezone.timedelta(minutes=10)
+            expiry_date=timezone.now() + timezone.timedelta(minutes=10),
         )
         tokens = PasswordResetToken.objects.filter(email="reset_valid@example.com")
         self.assertEqual(tokens.count(), 2)

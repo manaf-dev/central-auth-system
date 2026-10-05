@@ -4,15 +4,12 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
+    dependencies = [("users", "0004_rename_phone_useraccount_phone_number_and_more")]  # noqa: RUF012
 
-    dependencies = [
-        ('users', '0004_rename_phone_useraccount_phone_number_and_more'),
-    ]
-
-    operations = [
+    operations = [  # noqa: RUF012
         migrations.AddField(
-            model_name='verificationtoken',
-            name='expiry_date',
+            model_name="verificationtoken",
+            name="expiry_date",
             field=models.DateTimeField(null=True),
         ),
     ]

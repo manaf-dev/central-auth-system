@@ -57,13 +57,7 @@ class KeyManager:
     def _private_key_bytes(
         self, private_key: ec.EllipticCurvePrivateKey | rsa.RSAPrivateKey
     ):
-        if isinstance(private_key, ec.EllipticCurvePrivateKey):
-            return private_key.private_bytes(
-                encoding=serialization.Encoding.PEM,
-                format=serialization.PrivateFormat.PKCS8,
-                encryption_algorithm=serialization.NoEncryption(),
-            )
-        elif isinstance(private_key, rsa.RSAPrivateKey):
+        if isinstance(private_key, (ec.EllipticCurvePrivateKey, rsa.RSAPrivateKey)):
             return private_key.private_bytes(
                 encoding=serialization.Encoding.PEM,
                 format=serialization.PrivateFormat.PKCS8,
@@ -75,12 +69,7 @@ class KeyManager:
     def _public_key_bytes(
         self, public_key: ec.EllipticCurvePublicKey | rsa.RSAPublicKey
     ):
-        if isinstance(public_key, ec.EllipticCurvePublicKey):
-            return public_key.public_bytes(
-                encoding=serialization.Encoding.PEM,
-                format=serialization.PublicFormat.SubjectPublicKeyInfo,
-            )
-        elif isinstance(public_key, rsa.RSAPublicKey):
+        if isinstance(public_key, (ec.EllipticCurvePublicKey, rsa.RSAPublicKey)):
             return public_key.public_bytes(
                 encoding=serialization.Encoding.PEM,
                 format=serialization.PublicFormat.SubjectPublicKeyInfo,

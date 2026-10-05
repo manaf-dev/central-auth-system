@@ -31,4 +31,4 @@ class UserAccountAdmin(admin.ModelAdmin):
     search_fields = ("email", "first_name", "last_name")
     list_filter = ("status", "email_verified", "is_staff")
 
-    inlines = [UserRoleAssignmentInline]
+    inlines = [UserRoleAssignmentInline]  # noqa: RUF012

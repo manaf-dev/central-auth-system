@@ -29,7 +29,7 @@ def is_standard_user(request) -> bool:
     return request.user.role_assignments.exists()
 
 
-def is_owner(request, obj, field_name: str = None) -> bool:
+def is_owner(request, obj, field_name: str | None = None) -> bool:
     """
     Check if the user is the owner of the given object.
 
@@ -51,7 +51,7 @@ def is_owner(request, obj, field_name: str = None) -> bool:
         return False
 
     # Check common owner field names
-    owner_fields = ['user', 'owner', 'created_by', 'user_id']
+    owner_fields = ["user", "owner", "created_by", "user_id"]
     for field in owner_fields:
         if hasattr(obj, field):
             owner = getattr(obj, field)

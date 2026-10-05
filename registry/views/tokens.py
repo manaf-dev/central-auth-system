@@ -17,8 +17,8 @@ class ApplicationAuthViewSet(viewsets.ViewSet):
     No user authentication required - apps authenticate using their credentials.
     """
 
-    permission_classes = [AllowAny]
-    throttle_classes = [ClientTokenRateThrottle]
+    permission_classes = [AllowAny]  # noqa: RUF012
+    throttle_classes = [ClientTokenRateThrottle]  # noqa: RUF012
 
     @token_schema
     def token(self, request):

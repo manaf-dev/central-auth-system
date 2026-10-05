@@ -12,8 +12,8 @@ from users.serializers.accounts import UserAccountSerializer
 
 
 class UserViewset(viewsets.ViewSet):
-    authentication_classes = [ApplicationTokenAuthentication]
-    permission_classes = [IsAuthenticatedApplication]
+    authentication_classes = [ApplicationTokenAuthentication]  # noqa: RUF012
+    permission_classes = [IsAuthenticatedApplication]  # noqa: RUF012
 
     @retrieve_user_schema
     def retrieve_account(self, request, user_id):
@@ -56,8 +56,8 @@ class UserViewset(viewsets.ViewSet):
 
 
 class UserAccountEmployeeViewset(viewsets.ViewSet):
-    authentication_classes = [ApplicationTokenAuthentication]
-    permission_classes = [IsAuthenticatedApplication, UserAccessPolicy]
+    authentication_classes = [ApplicationTokenAuthentication]  # noqa: RUF012
+    permission_classes = [IsAuthenticatedApplication, UserAccessPolicy]  # noqa: RUF012
 
     @list_users_schema
     def list_users(self, request):
