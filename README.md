@@ -213,3 +213,11 @@ then run:
 ruff check
 ```
 >This is very important as it is required for the CI tests when submitting a PR
+
+
+## Run Tests
+Before pushing, try running the tests locally first
+
+```bash
+python manage.py test --verbosity 2
+```
