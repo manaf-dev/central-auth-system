@@ -69,7 +69,7 @@ jobs:
       EMAIL_PORT: "587"
       EMAIL_USE_TLS: "True"
       EMAIL_USE_SSL: "False"
-      DEFAULT_FROM_EMAIL: Veryfy CAS CI
+      DEFAULT_FROM_EMAIL: CAS CI
       SERVER_EMAIL: ci@example.com
       BREVO_API_KEY: ci-dummy-brevo-key
 

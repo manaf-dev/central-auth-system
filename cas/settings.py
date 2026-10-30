@@ -103,8 +103,8 @@ SIMPLE_JWT = {
 
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Veryfy CAS",
-    "DESCRIPTION": "Veryfy CAS API Documentation",
+    "TITLE": "CAS",
+    "DESCRIPTION": "CAS API Documentation",
     "VERSION": "1.0",
     "SERVE_INCLUDE_SCHEMA": False,
     "SERVE_URLCONF": "cas.urls",

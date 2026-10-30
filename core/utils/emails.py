@@ -20,7 +20,7 @@ class CoreEmailUtils:
 
     def __init__(self):
         self.brevo_client = initialize_brevo_client()
-        self.sender = {"email": settings.BREVO_EMAIL, "name": "Veryfy CAS"}
+        self.sender = {"email": settings.BREVO_EMAIL, "name": "CAS"}
 
 
 class DocumentationEmailUtils(CoreEmailUtils):

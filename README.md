@@ -6,7 +6,6 @@
 ### Basic Requirements
 
 - Python>=3.10
-- Docker
 - Postgresql
 - Django
 
@@ -15,10 +14,11 @@ Navigate to the directory where you want to keep this project on you local machi
 and clone the project repository with this command:
 
 ```
-git clone git@github.com:FredDoe/veryfy-cas.git
+git clone <repository-url> cas
+cd cas
 ```
 
-**Create a virtual environment and install project dependencies with `pipenv` in the horux_backend directory**
+**Create a virtual environment**
 Change your directory into the project root and create a virtual environment using the default Python `venv` module:
 ```
 python -m venv venv
@@ -53,30 +53,16 @@ When you are done with everything and wish to kill the virtual environment, run
 deactivate
 ```
 
+**Apply the database migrations**
+
+```
+python manage.py migrate
+```
+
 **Run the server**
 
 ```
 python manage.py runserver
-```
-
-# Running and Testing VeryfyDjangoBackend (PKIG App) in Development Container
-
-To run and test the application, Docker Desktop is required. 
-When you're ready, start your application by running:
-
-- Terminal 1
-
-```
-docker compose up --build
-```
-
-Running this for the first time may take a little longer to create the image, database to be ready to accept connection, and the server to start.
-Wait until the containers are created and running.
-
-- Terminal 2
-
-```
-docker-compose exec veryfygovtpki_backend-server-1 python manage.py migrate
 ```
 
 
@@ -175,30 +161,6 @@ grunt: optimize build process for faster deployments
 
 
 Following these commit conventions ensures a clean and understandable commit history, making it easier to track changes and collaborate effectively.
-
-
-## CELERY
-Run Celery
-
-Start Redis (in a separate terminal):
-
-redis-server
-
-
-Run workers:
-
-celery -A pkig worker -l info
-
-
-Run scheduler (beat):
-
-celery -A pkig beat -l info
-
-
-Or run both together:
-
-celery -A pkig worker -B -l info
-
 
 
 ---
